@@ -585,7 +585,7 @@ ExclusiveOS: Linux
 Requires: %{name}-core-uname-r = %{KVERREL}
 Requires: %{name}-modules-uname-r = %{KVERREL}
 %if %{with_auto}
-Requires: auto-setup
+Requires: realtime-setup
 %endif
 %endif
 
@@ -3081,7 +3081,9 @@ fi
 #
 #
 %changelog
-* Tue Nov 16 2021 Clark Williams <williams@redhat.com> [5.14.0-13.rt21.13.test.el9]
+* Thu Nov 18 2021 Clark Williams <williams@redhat.com> [5.14.0-13.rt21.13.test.el9]
+- redhat: change package dependency back to realtime-setup (Clark Williams)
+- redhat: turn on BCMGENET config for RPi4 networking (Clark Williams)
 - redhat: remove duplicate auto configs (Scott Weaver)
 - redhat: add initial auto configs (Scott Weaver)
 - kernel.spec.template: add aarch64 as a supported architecture (Scott Weaver)
