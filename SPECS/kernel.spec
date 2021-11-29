@@ -3080,9 +3080,9 @@ fi
 #
 #
 %changelog
-* Tue Nov 23 2021 Clark Williams <williams@redhat.com> [5.14.0-19.rt21.19.test.el9]
-- redhat:  setup default configs brought in with last main-rt merge (Clark Williams)
-- redhat: comment out non-automotive arches (Clark Williams)
+* Mon Nov 29 2021 Julio Faracco <jfaracco@redhat.com> [5.14.0-19.rt21.19.test.el9]
+- redhat: fix priority architectures for automotive (Julio Faracco)
+- redhat: add dist-auto-sig to build automotive packages using SIG (Julio Faracco)
 - redhat/configs: add support for the Dallas 1-wire protocol (Brian Masney)
 - redhat/configs: add CONFIG_GPIO_CDEV_V1 (Brian Masney)
 - redhat/configs: add missing configs (Brian Masney)
