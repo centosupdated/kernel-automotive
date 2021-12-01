@@ -3080,8 +3080,7 @@ fi
 #
 #
 %changelog
-* Mon Nov 29 2021 Julio Faracco <jfaracco@redhat.com> [5.14.0-19.rt21.19.test.el9]
-- redhat: fix priority architectures for automotive (Julio Faracco)
+* Wed Dec 01 2021 Julio Faracco <jfaracco@redhat.com> [5.14.0-19.rt21.19.test.el9]
 - redhat: add dist-auto-sig to build automotive packages using SIG (Julio Faracco)
 - redhat/configs: add support for the Dallas 1-wire protocol (Brian Masney)
 - redhat/configs: add CONFIG_GPIO_CDEV_V1 (Brian Masney)
