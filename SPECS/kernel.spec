@@ -85,7 +85,7 @@ Summary: The Linux kernel
 #  the --with-release option overrides this setting.)
 %define debugbuildsenabled 1
 
-%global distro_build 25
+%global distro_build 30
 
 %if 0%{?fedora}
 %define secure_boot_arch x86_64
@@ -116,7 +116,7 @@ Summary: The Linux kernel
 %global zcpu `nproc --all`
 %endif
 
-%define buildid .test
+%define buildid ””
 
 
 %if 0%{?fedora}
@@ -129,13 +129,13 @@ Summary: The Linux kernel
 %define kversion 5.14
 
 %define rpmversion 5.14.0
-%define pkgrelease 25.rt21.25.test.el9
+%define pkgrelease 30.1””.el9
 
 # This is needed to do merge window version magic
 %define patchlevel 14
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 25.rt21.25%{?buildid}%{?dist}
+%define specrelease 30.1%{?buildid}%{?dist}
 
 %define pkg_release %{specrelease}
 
@@ -283,10 +283,7 @@ Summary: The Linux kernel
 %endif
 
 %if %{with_auto}
-# The preempt RT patch level
-#global rttag %%RTTAG%%
-# autoN
-%global rtbuild %%RTBUILD%%
+%global autobuild .1
 %define with_doc 0
 %define with_headers 0
 %define with_cross_headers 0
@@ -704,7 +701,7 @@ BuildRequires: lld
 # exact git commit you can run
 #
 # xzcat -qq ${TARBALL} | git get-tar-commit-id
-Source0: linux-5.14.0-25.rt21.25.test.el9.tar.xz
+Source0: linux-5.14.0-30.1””.el9.tar.xz
 
 Source1: Makefile.rhelver
 
@@ -1432,8 +1429,8 @@ ApplyOptionalPatch()
   fi
 }
 
-%setup -q -n kernel-5.14.0-25.rt21.25.test.el9 -c
-mv linux-5.14.0-25.rt21.25.test.el9 linux-%{KVERREL}
+%setup -q -n kernel-5.14.0-30.1””.el9 -c
+mv linux-5.14.0-30.1””.el9 linux-%{KVERREL}
 
 cd linux-%{KVERREL}
 cp -a %{SOURCE1} .
@@ -3080,7 +3077,443 @@ fi
 #
 #
 %changelog
-* Mon Dec 06 2021 Scott Weaver <scweaver@redhat.com> [5.14.0-25.rt21.25.test.el9]
+* Tue Dec 14 2021 Scott Weaver <scweaver@redhat.com> [5.14.0-30.1””.el9]
+- selftests: KVM: avoid failures due to reserved HyperTransport region (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Fix when shadow_root_level=5 && guest root_level<4 (Vitaly Kuznetsov) [2009338]
+- KVM: x86: inhibit APICv when KVM_GUESTDBG_BLOCKIRQ active (Vitaly Kuznetsov) [2009338]
+- KVM: x86/xen: Fix get_attr of KVM_XEN_ATTR_TYPE_SHARED_INFO (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Use rw_semaphore for APICv lock to allow vCPU parallelism (Vitaly Kuznetsov) [2009338]
+- KVM: selftests: test KVM_GUESTDBG_BLOCKIRQ (Vitaly Kuznetsov) [2009338]
+- x86/sgx/virt: implement SGX_IOC_VEPC_REMOVE ioctl (Vitaly Kuznetsov) [2009338]
+- x86/sgx/virt: extract sgx_vepc_remove_page (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Do not mark all registers as avail/dirty during RESET/INIT (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Complete prefetch for trailing SPTEs for direct, legacy MMU (Vitaly Kuznetsov) [2009338]
+- KVM: x86: SVM: don't set VMLOAD/VMSAVE intercepts on vCPU reset (Vitaly Kuznetsov) [2009338]
+- selftests: kvm: fix mismatched fclose() after popen() (Vitaly Kuznetsov) [2009338]
+- KVM: selftests: set CPUID before setting sregs in vcpu creation (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Unregister posted interrupt wakeup handler on hardware unsetup (Vitaly Kuznetsov) [2009338]
+- Revert "x86/kvm: fix vcpu-id indexed array sizes" (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Cache CR3 in prev_roots when PCID is disabled (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Fix tlb flush for tdp in kvm_invalidate_pcid() (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Don't reset mmu context when toggling X86_CR4_PGE (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Don't reset mmu context when X86_CR4_PCIDE 1->0 (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: kvm_faultin_pfn has to return false if pfh is returned (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Drop a redundant, broken remote TLB flush (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Drop a redundant remote TLB flush in kvm_zap_gfn_range() (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Take srcu lock in post_kvm_run_save() (Vitaly Kuznetsov) [2009338]
+- KVM: SEV-ES: fix another issue with string I/O VMGEXITs (Vitaly Kuznetsov) [2009338]
+- KVM: x86/xen: Fix kvm_xen_has_interrupt() sleeping in kvm_vcpu_block() (Vitaly Kuznetsov) [2009338]
+- KVM: x86: switch pvclock_gtod_sync_lock to a raw spinlock (Vitaly Kuznetsov) [2009338]
+- tools headers UAPI: Sync x86's asm/kvm.h with the kernel sources (Vitaly Kuznetsov) [2009338]
+- tools headers UAPI: Sync linux/kvm.h with the kernel sources (Vitaly Kuznetsov) [2009338]
+- KVM: kvm_stat: do not show halt_wait_ns (Vitaly Kuznetsov) [2009338]
+- KVM: SEV-ES: go over the sev_pio_data buffer in multiple passes if needed (Vitaly Kuznetsov) [2009338]
+- KVM: SEV-ES: keep INS functions together (Vitaly Kuznetsov) [2009338]
+- KVM: x86: remove unnecessary arguments from complete_emulator_pio_in (Vitaly Kuznetsov) [2009338]
+- KVM: x86: split the two parts of emulator_pio_in (Vitaly Kuznetsov) [2009338]
+- KVM: SEV-ES: clean up kvm_sev_es_ins/outs (Vitaly Kuznetsov) [2009338]
+- KVM: x86: leave vcpu->arch.pio.count alone in emulator_pio_in_out (Vitaly Kuznetsov) [2009338]
+- KVM: SEV-ES: rename guest_ins_data to sev_pio_data (Vitaly Kuznetsov) [2009338]
+- KVM: SEV: Flush cache on non-coherent systems before RECEIVE_UPDATE_DATA (Vitaly Kuznetsov) [2009338]
+- KVM: MMU: Reset mmu->pkru_mask to avoid stale data (Vitaly Kuznetsov) [2009338]
+- KVM: nVMX: promptly process interrupts delivered while in guest mode (Vitaly Kuznetsov) [2009338]
+- KVM: x86: check for interrupts before deciding whether to exit the fast path (Vitaly Kuznetsov) [2009338]
+- KVM: SEV-ES: reduce ghcb_sa_len to 32 bits (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Remove redundant handling of bus lock vmexit (Vitaly Kuznetsov) [2009338]
+- KVM: x86: WARN if APIC HW/SW disable static keys are non-zero on unload (Vitaly Kuznetsov) [2009338]
+- Revert "KVM: x86: Open code necessary bits of kvm_lapic_set_base() at vCPU RESET" (Vitaly Kuznetsov) [2009338]
+- KVM: SEV-ES: Set guest_state_protected after VMSA update (Vitaly Kuznetsov) [2009338]
+- KVM: X86: fix lazy allocation of rmaps (Vitaly Kuznetsov) [2009338]
+- KVM: SEV-ES: fix length of string I/O (Vitaly Kuznetsov) [2009338]
+- kvm: fix objtool relocation warning (Vitaly Kuznetsov) [2009338]
+- KVM: selftests: Ensure all migrations are performed when test is affined (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Swap order of CPUID entry "index" vs. "significant flag" checks (Vitaly Kuznetsov) [2009338]
+- x86/kvmclock: Move this_cpu_pvti into kvmclock.h (Vitaly Kuznetsov) [2009338]
+- selftests: KVM: Don't clobber XMM register when read (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Fix a TSX_CTRL_CPUID_CLEAR field mask issue (Vitaly Kuznetsov) [2009338]
+- selftests: KVM: Explicitly use movq to read xmm registers (Vitaly Kuznetsov) [2009338]
+- selftests: KVM: Call ucall_init when setting up in rseq_test (Vitaly Kuznetsov) [2009338]
+- KVM: Remove tlbs_dirty (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Synchronize the shadow pagetable before link it (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Fix missed remote tlb flush in rmap_write_protect() (Vitaly Kuznetsov) [2009338]
+- KVM: x86: nSVM: don't copy virt_ext from vmcb12 (Vitaly Kuznetsov) [2009338]
+- KVM: x86: nSVM: test eax for 4K alignment for GP errata workaround (Vitaly Kuznetsov) [2009338]
+- KVM: x86: selftests: test simultaneous uses of V_IRQ from L1 and L0 (Vitaly Kuznetsov) [2009338]
+- KVM: x86: nSVM: restore int_vector in svm_clear_vintr (Vitaly Kuznetsov) [2009338]
+- kvm: x86: Add AMD PMU MSRs to msrs_to_save_all[] (Vitaly Kuznetsov) [2009338]
+- KVM: x86: nVMX: re-evaluate emulation_required on nested VM exit (Vitaly Kuznetsov) [2009338]
+- KVM: x86: nVMX: don't fail nested VM entry on invalid guest state if !from_vmentry (Vitaly Kuznetsov) [2009338]
+- KVM: x86: VMX: synthesize invalid VM exit when emulating invalid guest state (Vitaly Kuznetsov) [2009338]
+- KVM: x86: nSVM: refactor svm_leave_smm and smm_enter_smm (Vitaly Kuznetsov) [2009338]
+- KVM: x86: SVM: call KVM_REQ_GET_NESTED_STATE_PAGES on exit from SMM mode (Vitaly Kuznetsov) [2009338]
+- KVM: x86: reset pdptrs_from_userspace when exiting smm (Vitaly Kuznetsov) [2009338]
+- KVM: x86: nSVM: restore the L1 host state prior to resuming nested guest on SMM exit (Vitaly Kuznetsov) [2009338]
+- KVM: KVM: Use cpumask_available() to check for NULL cpumask when kicking vCPUs (Vitaly Kuznetsov) [2009338]
+- KVM: Clean up benign vcpu->cpu data races when kicking vCPUs (Vitaly Kuznetsov) [2009338]
+- KVM: selftests: Create a separate dirty bitmap per slot (Vitaly Kuznetsov) [2009338]
+- KVM: selftests: Refactor help message for -s backing_src (Vitaly Kuznetsov) [2009338]
+- KVM: selftests: Change backing_src flag to -s in demand_paging_test (Vitaly Kuznetsov) [2009338]
+- KVM: SEV: Allow some commands for mirror VM (Vitaly Kuznetsov) [2009338]
+- KVM: SEV: Update svm_vm_copy_asid_from for SEV-ES (Vitaly Kuznetsov) [2009338]
+- KVM: nVMX: Fix nested bus lock VM exit (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Identify vCPU0 by its vcpu_idx instead of its vCPUs array entry (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Query vcpu->vcpu_idx directly and drop its accessor (Vitaly Kuznetsov) [2009338]
+- kvm: fix wrong exception emulation in check_rdtsc (Vitaly Kuznetsov) [2009338]
+- KVM: SEV: Pin guest memory for write for RECEIVE_UPDATE_DATA (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: fix missing sev_decommission in sev_receive_start (Vitaly Kuznetsov) [2009338]
+- KVM: SEV: Acquire vcpu mutex when updating VMSA (Vitaly Kuznetsov) [2009338]
+- KVM: do not shrink halt_poll_ns below grow_start (Vitaly Kuznetsov) [2009338]
+- KVM: nVMX: fix comments of handle_vmon() (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Handle SRCU initialization failure during page track init (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Remove defunct "nr_active_uret_msrs" field (Vitaly Kuznetsov) [2009338]
+- selftests: KVM: Align SMCCC call with the spec in steal_time (Vitaly Kuznetsov) [2009338]
+- selftests: KVM: Fix check for !POLLIN in demand_paging_test (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Clear KVM's cached guest CR3 at RESET/INIT (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Mark all registers as avail/dirty at vCPU creation (Vitaly Kuznetsov) [2009338]
+- KVM: selftests: Add a test for KVM_RUN+rseq to detect task migration bugs (Vitaly Kuznetsov) [2009338]
+- tools: Move x86 syscall number fallbacks to .../uapi/ (Vitaly Kuznetsov) [2009338]
+- KVM: rseq: Update rseq when processing NOTIFY_RESUME on xfer to KVM guest (Vitaly Kuznetsov) [2009338]
+- selftests: kvm: fix get_run_delay() ignoring fscanf() return warn (Vitaly Kuznetsov) [2009338]
+- selftests: kvm: move get_run_delay() into lib/test_util (Vitaly Kuznetsov) [2009338]
+- selftests:kvm: fix get_trans_hugepagesz() ignoring fscanf() return warn (Vitaly Kuznetsov) [2009338]
+- selftests:kvm: fix get_warnings_count() ignoring fscanf() return warn (Vitaly Kuznetsov) [2009338]
+- tools: rename bitmap_alloc() to bitmap_zalloc() (Vitaly Kuznetsov) [2009338]
+- KVM: Drop unused kvm_dirty_gfn_invalid() (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Update vCPU's hv_clock before back to guest when tsc_offset is adjusted (Vitaly Kuznetsov) [2009338]
+- KVM: MMU: mark role_regs and role accessors as maybe unused (Vitaly Kuznetsov) [2009338]
+- x86/kvm: Don't enable IRQ when IRQ enabled in kvm_wait (Vitaly Kuznetsov) [2009338]
+- KVM: stats: Add VM stat for remote tlb flush requests (Vitaly Kuznetsov) [2009338]
+- KVM: Remove unnecessary export of kvm_{inc,dec}_notifier_count() (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Move lpage_disallowed_link further "down" in kvm_mmu_page (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Relocate kvm_mmu_page.tdp_mmu_page for better cache locality (Vitaly Kuznetsov) [2009338]
+- Revert "KVM: x86: mmu: Add guest physical address check in translate_gpa()" (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Remove unused field mmio_cached in struct kvm_mmu_page (Vitaly Kuznetsov) [2009338]
+- kvm: x86: Increase KVM_SOFT_MAX_VCPUS to 710 (Vitaly Kuznetsov) [2009338]
+- kvm: x86: Increase MAX_VCPUS to 1024 (Vitaly Kuznetsov) [2009338]
+- kvm: x86: Set KVM_MAX_VCPU_ID to 4*KVM_MAX_VCPUS (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: avoid running vmx_handle_exit_irqoff in case of emulation (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Don't freak out if pml5_root is NULL on 4-level host (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: Add 5-level page table support for SVM (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Support shadowing NPT when 5-level paging is enabled in host (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Allow CPU to force vendor-specific TDP level (Vitaly Kuznetsov) [2009338]
+- KVM: x86: clamp host mapping level to max_level in kvm_mmu_max_mapping_level (Vitaly Kuznetsov) [2009338]
+- KVM: x86: implement KVM_GUESTDBG_BLOCKIRQ (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: split svm_handle_invalid_exit (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Drop 'shared' param from tdp_mmu_link_page() (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Add detailed page size stats (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Avoid collision with !PRESENT SPTEs in TDP MMU lpage stats (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Remove redundant spte present check in mmu_set_spte (Vitaly Kuznetsov) [2009338]
+- KVM: stats: Add halt polling related histogram stats (Vitaly Kuznetsov) [2009338]
+- KVM: stats: Add halt_wait_ns stats for all architectures (Vitaly Kuznetsov) [2009338]
+- KVM: selftests: Add checks for histogram stats bucket_size field (Vitaly Kuznetsov) [2009338]
+- KVM: stats: Update doc for histogram statistics (Vitaly Kuznetsov) [2009338]
+- KVM: stats: Support linear and logarithmic histogram statistics (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: AVIC: drop unsupported AVIC base relocation code (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: call avic_vcpu_load/avic_vcpu_put when enabling/disabling AVIC (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: move check for kvm_vcpu_apicv_active outside of avic_vcpu_{put|load} (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: avoid refreshing avic if its state didn't change (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: remove svm_toggle_avic_for_irq_window (Vitaly Kuznetsov) [2009338]
+- KVM: x86: hyper-v: Deactivate APICv only when AutoEOI feature is in use (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: add warning for mistmatch between AVIC vcpu state and AVIC inhibition (Vitaly Kuznetsov) [2009338]
+- KVM: x86: APICv: fix race in kvm_request_apicv_update on SVM (Vitaly Kuznetsov) [2009338]
+- KVM: x86: don't disable APICv memslot when inhibited (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: allow APICv memslot to be enabled but invisible (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: allow kvm_faultin_pfn to return page fault handling code (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: rename try_async_pf to kvm_faultin_pfn (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: bump mmu notifier count in kvm_zap_gfn_range (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: add comment explaining arguments to kvm_zap_gfn_range (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: fix parameters to kvm_flush_remote_tlbs_with_address (Vitaly Kuznetsov) [2009338]
+- Revert "KVM: x86/mmu: Allow zap gfn range to operate under the mmu read lock" (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Introduce mmu_rmaps_stat per-vm debugfs file (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Introduce kvm_mmu_slot_lpages() helpers (Vitaly Kuznetsov) [2009338]
+- KVM: Allow to have arch-specific per-vm debugfs files (Vitaly Kuznetsov) [2009338]
+- KVM: nVMX: Unconditionally clear nested.pi_pending on nested VM-Enter (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Clean up redundant ROL16(val, n) macro definition (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Move declaration of kvm_spurious_fault() to x86.h (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Kill off __ex() and __kvm_handle_fault_on_reboot() (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Hide VMCS control calculators in vmx.c (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Drop caching of KVM's desired sec exec controls for vmcs01 (Vitaly Kuznetsov) [2009338]
+- KVM: nVMX: Pull KVM L0's desired controls directly from vmcs01 (Vitaly Kuznetsov) [2009338]
+- KVM: stats: remove dead stores (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Reset DR6 only when KVM_DEBUGREG_WONT_EXIT (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Set host DR6 only on VMX and for KVM_DEBUGREG_WONT_EXIT (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Remove unneeded KVM_DEBUGREG_RELOAD (Vitaly Kuznetsov) [2009338]
+- x86: Fix typo s/ECLR/ELCR/ for the PIC register (Vitaly Kuznetsov) [2009338]
+- KVM: selftests: Move vcpu_args_set into perf_test_util (Vitaly Kuznetsov) [2009338]
+- KVM: selftests: Support multiple slots in dirty_log_perf_test (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Rename __gfn_to_rmap to gfn_to_rmap (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Leverage vcpu->last_used_slot for rmap_add and rmap_recycle (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Leverage vcpu->last_used_slot in tdp_mmu_map_handle_target_level (Vitaly Kuznetsov) [2009338]
+- KVM: Cache the last used slot index per vCPU (Vitaly Kuznetsov) [2009338]
+- KVM: Move last_used_slot logic out of search_memslots (Vitaly Kuznetsov) [2009338]
+- KVM: xen: do not use struct gfn_to_hva_cache (Vitaly Kuznetsov) [2009338]
+- KVM: x86/pmu: Introduce pmc->is_paused to reduce the call time of perf interfaces (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Optimize zapping rmap (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Optimize pte_list_desc with per-array counter (Vitaly Kuznetsov) [2009338]
+- KVM: X86: MMU: Tune PTE_LIST_EXT to be bigger (Vitaly Kuznetsov) [2009338]
+- KVM: const-ify all relevant uses of struct kvm_memory_slot (Vitaly Kuznetsov) [2009338]
+- KVM: Don't take mmu_lock for range invalidation unless necessary (Vitaly Kuznetsov) [2009338]
+- KVM: Block memslot updates across range_start() and range_end() (Vitaly Kuznetsov) [2009338]
+- KVM: nSVM: remove useless kvm_clear_*_queue (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Preserve guest's CR0.CD/NW on INIT (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: Drop redundant clearing of vcpu->arch.hflags at INIT/RESET (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: Emulate #INIT in response to triple fault shutdown (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Move RESET-only VMWRITE sequences to init_vmcs() (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Remove redundant write to set vCPU as active at RESET/INIT (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Smush x2APIC MSR bitmap adjustments into single function (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Remove unnecessary initialization of msr_bitmap_mode (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Don't redo x2APIC MSR bitmaps when userspace filter is changed (Vitaly Kuznetsov) [2009338]
+- KVM: nVMX: Remove obsolete MSR bitmap refresh at nested transitions (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Remove obsolete MSR bitmap refresh at vCPU RESET/INIT (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Move setting of sregs during vCPU RESET/INIT to common x86 (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Don't _explicitly_ reconfigure user return MSRs on vCPU INIT (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Refresh list of user return MSRs after setting guest CPUID (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Skip pointless MSR bitmap update when setting EFER (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: Stuff save->dr6 at during VMSA sync, not at RESET/INIT (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: Drop redundant writes to vmcb->save.cr4 at RESET/INIT (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: Tweak order of cr0/cr4/efer writes at RESET/INIT (Vitaly Kuznetsov) [2009338]
+- KVM: nVMX: Don't evaluate "emulation required" on nested VM-Exit (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Skip emulation required checks during pmode/rmode transitions (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Process CR0.PG side effects after setting CR0 assets (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Skip the permission_fault() check on MMIO if CR0.PG=0 (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Pull GUEST_CR3 from the VMCS iff CR3 load exiting is disabled (Vitaly Kuznetsov) [2009338]
+- KVM: nVMX: Do not clear CR3 load/store exiting bits if L1 wants 'em (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Fold ept_update_paging_mode_cr0() back into vmx_set_cr0() (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Remove direct write to vcpu->arch.cr0 during vCPU RESET/INIT (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Invert handling of CR0.WP for EPT without unrestricted guest (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: Don't bother writing vmcb->save.rip at vCPU RESET/INIT (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Move EDX initialization at vCPU RESET to common code (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Consolidate APIC base RESET initialization code (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Open code necessary bits of kvm_lapic_set_base() at vCPU RESET (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Stuff vcpu->arch.apic_base directly at vCPU RESET (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Set BSP bit in reset BSP vCPU's APIC base by default (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Don't force set BSP bit when local APIC is managed by userspace (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Migrate the PIT only if vcpu0 is migrated, not any BSP (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Remove defunct BSP "update" in local APIC reset (Vitaly Kuznetsov) [2009338]
+- KVM: x86: WARN if the APIC map is dirty without an in-kernel local APIC (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: Drop explicit MMU reset at RESET/INIT (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Remove explicit MMU reset in enter_rmode() (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: Fall back to KVM's hardcoded value for EDX at RESET/INIT (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: Require exact CPUID.0x1 match when stuffing EDX at INIT (Vitaly Kuznetsov) [2009338]
+- KVM: VMX: Set EDX at INIT with CPUID.0x1, Family-Model-Stepping (Vitaly Kuznetsov) [2009338]
+- KVM: SVM: Zero out GDTR.base and IDTR.base on INIT (Vitaly Kuznetsov) [2009338]
+- KVM: nVMX: Set LDTR to its architecturally defined value on nested VM-Exit (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Flush the guest's TLB on INIT (Vitaly Kuznetsov) [2009338]
+- KVM: x86: APICv: drop immediate APICv disablement on current vCPU (Vitaly Kuznetsov) [2009338]
+- KVM: x86: enable TDP MMU by default (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: fast_page_fault support for the TDP MMU (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Make walk_shadow_page_lockless_{begin,end} interoperate with the TDP MMU (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Fix use of enums in trace_fast_page_fault (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Rename cr2_or_gpa to gpa in fast_page_fault (Vitaly Kuznetsov) [2009338]
+- KVM: Introduce kvm_get_kvm_safe() (Vitaly Kuznetsov) [2009338]
+- x86/kvm: remove non-x86 stuff from arch/x86/kvm/ioapic.h (Vitaly Kuznetsov) [2009338]
+- KVM: X86: Add per-vm stat for max rmap list size (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Return old SPTE from mmu_spte_clear_track_bits() (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Refactor shadow walk in __direct_map() to reduce indentation (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Hoist kvm_dirty_regs check out of sync_regs() (Vitaly Kuznetsov) [2009338]
+- KVM: x86/mmu: Mark VM as bugged if page fault returns RET_PF_INVALID (Vitaly Kuznetsov) [2009338]
+- KVM: x86: Use KVM_BUG/KVM_BUG_ON to handle bugs that are fatal to the VM (Vitaly Kuznetsov) [2009338]
+- KVM: Export kvm_make_all_cpus_request() for use in marking VMs as bugged (Vitaly Kuznetsov) [2009338]
+- KVM: Add infrastructure and macro to mark VM as bugged (Vitaly Kuznetsov) [2009338]
+- KVM: Get rid of kvm_get_pfn() (Vitaly Kuznetsov) [2009338]
+- KVM: arm64: Use get_page() instead of kvm_get_pfn() (Vitaly Kuznetsov) [2009338]
+- docs: kvm: properly format code blocks and lists (Vitaly Kuznetsov) [2009338]
+- docs: kvm: fix build warnings (Vitaly Kuznetsov) [2009338]
+- posix-cpu-timers: Prevent spuriously armed 0-value itimer (Phil Auld) [2022896]
+- hrtimer: Unbreak hrtimer_force_reprogram() (Phil Auld) [2022896]
+- hrtimer: Use raw_cpu_ptr() in clock_was_set() (Phil Auld) [2022896]
+- clocksource: Make clocksource watchdog test safe for slow-HZ systems (Phil Auld) [2022896]
+- posix-cpu-timers: Recalc next expiration when timer_settime() ends up not queueing (Phil Auld) [2022896]
+- posix-cpu-timers: Consolidate timer base accessor (Phil Auld) [2022896]
+- posix-cpu-timers: Remove confusing return value override (Phil Auld) [2022896]
+- posix-cpu-timers: Force next expiration recalc after itimer reset (Phil Auld) [2022896]
+- posix-cpu-timers: Force next_expiration recalc after timer deletion (Phil Auld) [2022896]
+- posix-cpu-timers: Assert task sighand is locked while starting cputime counter (Phil Auld) [2022896]
+- posix-timers: Remove redundant initialization of variable ret (Phil Auld) [2022896]
+- hrtimer: Avoid more SMP function calls in clock_was_set() (Phil Auld) [2022896]
+- hrtimer: Avoid unnecessary SMP function calls in clock_was_set() (Phil Auld) [2022896]
+- hrtimer: Add bases argument to clock_was_set() (Phil Auld) [2022896]
+- time/timekeeping: Avoid invoking clock_was_set() twice (Phil Auld) [2022896]
+- timekeeping: Distangle resume and clock-was-set events (Phil Auld) [2022896]
+- timerfd: Provide timerfd_resume() (Phil Auld) [2022896]
+- hrtimer: Force clock_was_set() handling for the HIGHRES=n, NOHZ=y case (Phil Auld) [2022896]
+- hrtimer: Ensure timerfd notification for HIGHRES=n (Phil Auld) [2022896]
+- hrtimer: Consolidate reprogramming code (Phil Auld) [2022896]
+- hrtimer: Avoid double reprogramming in __hrtimer_start_range_ns() (Phil Auld) [2022896]
+- rcu/tree: Protect rcu_rdp_is_offloaded() invocations on RT (Thomas Gleixner)
+- rcu: Fix rcu_dynticks_curr_cpu_in_eqs() vs noinstr (Waiman Long) [2022806]
+- efi: Change down_interruptible() in virt_efi_reset_system() to down_trylock() (Waiman Long) [2022806]
+- Documentation: core-api/cpuhotplug: Rewrite the API section (Waiman Long) [2022806]
+- docs/core-api: Modify document layout (Waiman Long) [2022806]
+- futex: Avoid redundant task lookup (Waiman Long) [2022806]
+- futex: Clarify comment for requeue_pi_wake_futex() (Waiman Long) [2022806]
+- cgroup: Avoid compiler warnings with no subsystems (Waiman Long) [2022806]
+- media/atomisp: Use lockdep instead of *mutex_is_locked() (Waiman Long) [2022806]
+- debugobjects: Make them PREEMPT_RT aware (Waiman Long) [2022806]
+- cgroup/cpuset: Enable event notification when partition state changes (Waiman Long) [2022806]
+- cgroup: cgroup-v1: clean up kernel-doc notation (Waiman Long) [2022806]
+- locking/semaphore: Add might_sleep() to down_*() family (Waiman Long) [2022806]
+- static_call: Update API documentation (Waiman Long) [2022806]
+- torture: Replace deprecated CPU-hotplug functions. (Waiman Long) [2022806]
+- clocksource: Replace deprecated CPU-hotplug functions. (Waiman Long) [2022806]
+- smpboot: Replace deprecated CPU-hotplug functions. (Waiman Long) [2022806]
+- rcu: Replace deprecated CPU-hotplug functions (Waiman Long) [2022806]
+- genirq/affinity: Replace deprecated CPU-hotplug functions. (Waiman Long) [2022806]
+- cgroup: Replace deprecated CPU-hotplug functions. (Waiman Long) [2022806]
+- mm: Replace deprecated CPU-hotplug functions. (Waiman Long) [2022806]
+- thermal: Replace deprecated CPU-hotplug functions. (Waiman Long) [2022806]
+- md/raid5: Replace deprecated CPU-hotplug functions. (Waiman Long) [2022806]
+- perf/hw_breakpoint: Replace deprecated CPU-hotplug functions (Waiman Long) [2022806]
+- perf/x86/intel: Replace deprecated CPU-hotplug functions (Waiman Long) [2022806]
+- Documentation: Replace deprecated CPU-hotplug functions. (Waiman Long) [2022806]
+- Documentation/atomic_t: Document forward progress expectations (Waiman Long) [2022806]
+- eventfd: Make signal recursion protection a task bit (Waiman Long) [2022806]
+- locking/atomic: simplify non-atomic wrappers (Waiman Long) [2022806]
+- cgroup/cpuset: Fix violation of cpuset locking rule (Waiman Long) [2022806]
+- cgroup/cpuset: Fix a partition bug with hotplug (Waiman Long) [2022806]
+- cgroup/cpuset: Miscellaneous code cleanup (Waiman Long) [2022806]
+- rcu: Mark accesses to rcu_state.n_force_qs (Waiman Long) [2022806]
+- rcu: Print human-readable message for schedule() in RCU reader (Waiman Long) [2022806]
+- cgroup: remove cgroup_mount from comments (Waiman Long) [2022806]
+- doc: Update stallwarn.rst with recent changes (Waiman Long) [2022806]
+- locking/atomic: add generic arch_*() bitops (Waiman Long) [2022806]
+- locking/atomic: add arch_atomic_long*() (Waiman Long) [2022806]
+- locking/atomic: centralize generated headers (Waiman Long) [2022806]
+- locking/atomic: remove ARCH_ATOMIC remanants (Waiman Long) [2022806]
+- locking/atomic: simplify ifdef generation (Waiman Long) [2022806]
+- rcu: Fix macro name CONFIG_TASKS_RCU_TRACE (Waiman Long) [2022806]
+- scftorture: Avoid NULL pointer exception on early exit (Waiman Long) [2022806]
+- torture: Make kvm-test-1-run-qemu.sh check for reboot loops (Waiman Long) [2022806]
+- torture: Add timestamps to kvm-test-1-run-qemu.sh output (Waiman Long) [2022806]
+- torture: Don't use "test" command's "-a" argument (Waiman Long) [2022806]
+- torture: Make kvm-test-1-run-batch.sh select per-scenario affinity masks (Waiman Long) [2022806]
+- torture: Consistently name "qemu*" test output files (Waiman Long) [2022806]
+- torture: Use numeric taskset argument in jitter.sh (Waiman Long) [2022806]
+- rcutorture: Upgrade two-CPU scenarios to four CPUs (Waiman Long) [2022806]
+- torture: Make kvm-test-1-run-qemu.sh apply affinity (Waiman Long) [2022806]
+- torture: Don't redirect qemu-cmd comment lines (Waiman Long) [2022806]
+- torture: Make kvm.sh select per-scenario affinity masks (Waiman Long) [2022806]
+- torture: Put kvm.sh batch-creation awk script into a temp file (Waiman Long) [2022806]
+- locking/rwsem: Remove an unused parameter of rwsem_wake() (Waiman Long) [2022806]
+- rcu: Explain why rcu_all_qs() is a stub in preemptible TREE RCU (Waiman Long) [2022806]
+- Documentation/atomic_t: Document cmpxchg() vs try_cmpxchg() (Waiman Long) [2022806]
+- rcu: Use per_cpu_ptr to get the pointer of per_cpu variable (Waiman Long) [2022806]
+- rcu: Remove useless "ret" update in rcu_gp_fqs_loop() (Waiman Long) [2022806]
+- scftorture: Add RPC-like IPI tests (Waiman Long) [2022806]
+- tools/nolibc: Implement msleep() (Waiman Long) [2022806]
+- tools: include: nolibc: Fix a typo occured to occurred in the file nolibc.h (Waiman Long) [2022806]
+- torture: Move parse-console.sh call to PATH-aware scripts (Waiman Long) [2022806]
+- torture: Make kvm-recheck.sh skip kcsan.sum for build-only runs (Waiman Long) [2022806]
+- rcu-tasks: Fix synchronize_rcu_rude() typo in comment (Waiman Long) [2022806]
+- rcuscale: Console output claims too few grace periods (Waiman Long) [2022806]
+- torture: Protect kvm-remote.sh directory trees from /tmp reaping (Waiman Long) [2022806]
+- torture: Log more kvm-remote.sh information (Waiman Long) [2022806]
+- torture: Make kvm-recheck-lock.sh tolerate qemu-cmd comments (Waiman Long) [2022806]
+- torture: Make kvm-recheck-scf.sh tolerate qemu-cmd comments (Waiman Long) [2022806]
+- rcu/doc: Add a quick quiz to explain further why we need smp_mb__after_unlock_lock() (Waiman Long) [2022806]
+- rcu: Make rcu_gp_init() and rcu_gp_fqs_loop noinline to conserve stack (Waiman Long) [2022806]
+- torture: Create KCSAN summaries for torture.sh runs (Waiman Long) [2022806]
+- torture: Enable KCSAN summaries over groups of torture-test runs (Waiman Long) [2022806]
+- rcu: Mark lockless ->qsmask read in rcu_check_boost_fail() (Waiman Long) [2022806]
+- srcutiny: Mark read-side data races (Waiman Long) [2022806]
+- locktorture: Count lock readers (Waiman Long) [2022806]
+- locktorture: Mark statistics data races (Waiman Long) [2022806]
+- docs: Fix a typo in Documentation/RCU/stallwarn.rst (Waiman Long) [2022806]
+- rcu-tasks: Mark ->trc_reader_special.b.need_qs data races (Waiman Long) [2022806]
+- rcu-tasks: Mark ->trc_reader_nesting data races (Waiman Long) [2022806]
+- rcu-tasks: Add comments explaining task_struct strategy (Waiman Long) [2022806]
+- rcu: Start timing stall repetitions after warning complete (Waiman Long) [2022806]
+- rcu: Do not disable GP stall detection in rcu_cpu_stall_reset() (Waiman Long) [2022806]
+- rcu/tree: Handle VM stoppage in stall detection (Waiman Long) [2022806]
+- rculist: Unify documentation about missing list_empty_rcu() (Waiman Long) [2022806]
+- rcu: Mark accesses in tree_stall.h (Waiman Long) [2022806]
+- Documentation/RCU: Fix nested inline markup (Waiman Long) [2022806]
+- rcu: Mark accesses to ->rcu_read_lock_nesting (Waiman Long) [2022806]
+- Documentation/RCU: Fix emphasis markers (Waiman Long) [2022806]
+- rcu: Weaken ->dynticks accesses and updates (Waiman Long) [2022806]
+- rcu: Remove special bit at the bottom of the ->dynticks counter (Waiman Long) [2022806]
+- rcu/nocb: Remove NOCB deferred wakeup from rcutree_dead_cpu() (Waiman Long) [2022806]
+- rcu/nocb: Start moving nocb code to its own plugin file (Waiman Long) [2022806]
+- rcutorture: Preempt rather than block when testing task stalls (Waiman Long) [2022806]
+- rcu: Fix stall-warning deadlock due to non-release of rcu_node ->lock (Waiman Long) [2022806]
+- rcu: Fix to include first blocked task in stall warning (Waiman Long) [2022806]
+- torture: Make torture.sh accept --do-all and --donone (Waiman Long) [2022806]
+- torture: Add clocksource-watchdog testing to torture.sh (Waiman Long) [2022806]
+- refscale: Add measurement of clock readout (Waiman Long) [2022806]
+- x86: change default to spec_store_bypass_disable=prctl spectre_v2_user=prctl (Wander Lairson Costa) [2002637]
+- Enable PREEMPT_DYNAMIC for all but s390x (Phil Auld) [2019472]
+- preempt: Restore preemption model selection configs (Phil Auld) [2019472]
+- sched: Provide Kconfig support for default dynamic preempt mode (Phil Auld) [2019472]
+- x86/sgx: Add TAINT_TECH_PREVIEW for virtual EPC (Wander Lairson Costa) [2025959]
+- x86/sgx: mark tech preview (Wander Lairson Costa) [2025959]
+- ipv6: When forwarding count rx stats on the orig netdev (Hangbin Liu) [2025457]
+- ipv6: make exception cache less predictible (Hangbin Liu) [2025457]
+- icmp: fix icmp_ext_echo_iio parsing in icmp_build_probe (Guillaume Nault) [2024572]
+- net: prefer socket bound to interface when not in VRF (Guillaume Nault) [2024572]
+- net: ipv4: Fix rtnexthop len when RTA_FLOW is present (Guillaume Nault) [2024572]
+- nexthop: Fix memory leaks in nexthop notification chain listeners (Guillaume Nault) [2024572]
+- nexthop: Fix division by zero while replacing a resilient group (Guillaume Nault) [2024572]
+- ipv4: fix endianness issue in inet_rtm_getroute_build_skb() (Guillaume Nault) [2024572]
+- crypto: ccp - Make use of the helper macro kthread_run() (Vladis Dronov) [1997595]
+- crypto: ccp - Fix whitespace in sev_cmd_buffer_len() (Vladis Dronov) [1997595]
+- crypto: ccp - fix resource leaks in ccp_run_aes_gcm_cmd() (Vladis Dronov) [1997595] {CVE-2021-3744 CVE-2021-3764}
+- net/l2tp: Fix reference count leak in l2tp_udp_recv_core (Guillaume Nault) [2023271]
+- scsi: megaraid: Clean up some inconsistent indenting (Tomas Henzl) [1879402]
+- scsi: megaraid: Fix Coccinelle warning (Tomas Henzl) [1879402]
+- scsi: megaraid_sas: Driver version update to 07.719.03.00-rc1 (Tomas Henzl) [1879402]
+- scsi: megaraid_sas: Add helper functions for irq_context (Tomas Henzl) [1879402]
+- scsi: megaraid_sas: Fix concurrent access to ISR between IRQ polling and real interrupt (Tomas Henzl) [1879402]
+- tpm: ibmvtpm: Avoid error message when process gets signal while waiting (Štěpán Horáček) [1983089]
+- char: tpm: cr50_i2c: convert to new probe interface (Štěpán Horáček) [1983089]
+- char: tpm: Kconfig: remove bad i2c cr50 select (Štěpán Horáček) [1983089]
+- redhat: Fix rpminspect spec filename test for RT (Juri Lelli)
+- redhat: update kernel-auto version scheme (Scott Weaver)
+- redhat: Use kernel-rt changelog as starting base for kernel-auto (Scott Weaver)
+- redhat/configs: enable CONFIG_CEPH_FSCACHE (Jeffrey Layton) [2017798]
+- ceph: add a new metric to keep track of remote object copies (Jeffrey Layton) [2017798]
+- libceph, ceph: move ceph_osdc_copy_from() into cephfs code (Jeffrey Layton) [2017798]
+- ceph: clean-up metrics data structures to reduce code duplication (Jeffrey Layton) [2017798]
+- ceph: split 'metric' debugfs file into several files (Jeffrey Layton) [2017798]
+- ceph: return the real size read when it hits EOF (Jeffrey Layton) [2017798]
+- ceph: properly handle statfs on multifs setups (Jeffrey Layton) [2017798]
+- ceph: shut down mount on bad mdsmap or fsmap decode (Jeffrey Layton) [2017798]
+- ceph: fix mdsmap decode when there are MDS's beyond max_mds (Jeffrey Layton) [2017798]
+- ceph: ignore the truncate when size won't change with Fx caps issued (Jeffrey Layton) [2017798]
+- ceph: don't rely on error_string to validate blocklisted session. (Jeffrey Layton) [2017798]
+- ceph: just use ci->i_version for fscache aux info (Jeffrey Layton) [2017798]
+- ceph: shut down access to inode when async create fails (Jeffrey Layton) [2017798]
+- ceph: refactor remove_session_caps_cb (Jeffrey Layton) [2017798]
+- ceph: fix auth cap handling logic in remove_session_caps_cb (Jeffrey Layton) [2017798]
+- ceph: drop private list from remove_session_caps_cb (Jeffrey Layton) [2017798]
+- ceph: don't use -ESTALE as special return code in try_get_cap_refs (Jeffrey Layton) [2017798]
+- ceph: print inode numbers instead of pointer values (Jeffrey Layton) [2017798]
+- ceph: enable async dirops by default (Jeffrey Layton) [2017798]
+- libceph: drop ->monmap and err initialization (Jeffrey Layton) [2017798]
+- ceph: convert to noop_direct_IO (Jeffrey Layton) [2017798]
+- ceph: fix handling of "meta" errors (Jeffrey Layton) [2017798]
+- ceph: skip existing superblocks that are blocklisted or shut down when mounting (Jeffrey Layton) [2017798]
+- ceph: fix off by one bugs in unsafe_request_wait() (Jeffrey Layton) [2017798]
+- ceph: fix dereference of null pointer cf (Jeffrey Layton) [2017798]
+- ceph: drop the mdsc_get_session/put_session dout messages (Jeffrey Layton) [2017798]
+- ceph: lockdep annotations for try_nonblocking_invalidate (Jeffrey Layton) [2017798]
+- ceph: don't WARN if we're forcibly removing the session caps (Jeffrey Layton) [2017798]
+- ceph: don't WARN if we're force umounting (Jeffrey Layton) [2017798]
+- ceph: remove the capsnaps when removing caps (Jeffrey Layton) [2017798]
+- ceph: request Fw caps before updating the mtime in ceph_write_iter (Jeffrey Layton) [2017798]
+- ceph: reconnect to the export targets on new mdsmaps (Jeffrey Layton) [2017798]
+- ceph: print more information when we can't find snaprealm (Jeffrey Layton) [2017798]
+- ceph: add ceph_change_snap_realm() helper (Jeffrey Layton) [2017798]
+- ceph: remove redundant initializations from mdsc and session (Jeffrey Layton) [2017798]
+- ceph: cancel delayed work instead of flushing on mdsc teardown (Jeffrey Layton) [2017798]
+- ceph: add a new vxattr to return auth mds for an inode (Jeffrey Layton) [2017798]
+- ceph: remove some defunct forward declarations (Jeffrey Layton) [2017798]
+- ceph: flush the mdlog before waiting on unsafe reqs (Jeffrey Layton) [2017798]
+- ceph: flush mdlog before umounting (Jeffrey Layton) [2017798]
+- ceph: make iterate_sessions a global symbol (Jeffrey Layton) [2017798]
+- ceph: make ceph_create_session_msg a global symbol (Jeffrey Layton) [2017798]
+- ceph: fix comment about short copies in ceph_write_end (Jeffrey Layton) [2017798]
+- ceph: fix memory leak on decode error in ceph_handle_caps (Jeffrey Layton) [2017798]
+- redhat: Update Makefile.auto with latest revision (Julio Faracco)
 - x86: Pin task-stack in __get_wchan() (Chris von Recklinghausen) [2022169]
 - x86: Fix __get_wchan() for !STACKTRACE (Chris von Recklinghausen) [2022169]
 - sched: Add wrapper for get_wchan() to keep task blocked (Chris von Recklinghausen) [2022169]
@@ -5002,7 +5435,565 @@ fi
 - [initial commit] Add configs (Laura Abbott)
 - [initial commit] Add Makefiles (Laura Abbott)
 
-* Mon Nov 08 2021 Herton R. Krzesinski <herton@redhat.com> [5.14.0-13.el9]
+* Tue Dec 07 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-26.rt21.26.el9]
+- redhat/configs: enable CONFIG_CEPH_FSCACHE (Jeffrey Layton) [2017798]
+- ceph: add a new metric to keep track of remote object copies (Jeffrey Layton) [2017798]
+- libceph, ceph: move ceph_osdc_copy_from() into cephfs code (Jeffrey Layton) [2017798]
+- ceph: clean-up metrics data structures to reduce code duplication (Jeffrey Layton) [2017798]
+- ceph: split 'metric' debugfs file into several files (Jeffrey Layton) [2017798]
+- ceph: return the real size read when it hits EOF (Jeffrey Layton) [2017798]
+- ceph: properly handle statfs on multifs setups (Jeffrey Layton) [2017798]
+- ceph: shut down mount on bad mdsmap or fsmap decode (Jeffrey Layton) [2017798]
+- ceph: fix mdsmap decode when there are MDS's beyond max_mds (Jeffrey Layton) [2017798]
+- ceph: ignore the truncate when size won't change with Fx caps issued (Jeffrey Layton) [2017798]
+- ceph: don't rely on error_string to validate blocklisted session. (Jeffrey Layton) [2017798]
+- ceph: just use ci->i_version for fscache aux info (Jeffrey Layton) [2017798]
+- ceph: shut down access to inode when async create fails (Jeffrey Layton) [2017798]
+- ceph: refactor remove_session_caps_cb (Jeffrey Layton) [2017798]
+- ceph: fix auth cap handling logic in remove_session_caps_cb (Jeffrey Layton) [2017798]
+- ceph: drop private list from remove_session_caps_cb (Jeffrey Layton) [2017798]
+- ceph: don't use -ESTALE as special return code in try_get_cap_refs (Jeffrey Layton) [2017798]
+- ceph: print inode numbers instead of pointer values (Jeffrey Layton) [2017798]
+- ceph: enable async dirops by default (Jeffrey Layton) [2017798]
+- libceph: drop ->monmap and err initialization (Jeffrey Layton) [2017798]
+- ceph: convert to noop_direct_IO (Jeffrey Layton) [2017798]
+- ceph: fix handling of "meta" errors (Jeffrey Layton) [2017798]
+- ceph: skip existing superblocks that are blocklisted or shut down when mounting (Jeffrey Layton) [2017798]
+- ceph: fix off by one bugs in unsafe_request_wait() (Jeffrey Layton) [2017798]
+- ceph: fix dereference of null pointer cf (Jeffrey Layton) [2017798]
+- ceph: drop the mdsc_get_session/put_session dout messages (Jeffrey Layton) [2017798]
+- ceph: lockdep annotations for try_nonblocking_invalidate (Jeffrey Layton) [2017798]
+- ceph: don't WARN if we're forcibly removing the session caps (Jeffrey Layton) [2017798]
+- ceph: don't WARN if we're force umounting (Jeffrey Layton) [2017798]
+- ceph: remove the capsnaps when removing caps (Jeffrey Layton) [2017798]
+- ceph: request Fw caps before updating the mtime in ceph_write_iter (Jeffrey Layton) [2017798]
+- ceph: reconnect to the export targets on new mdsmaps (Jeffrey Layton) [2017798]
+- ceph: print more information when we can't find snaprealm (Jeffrey Layton) [2017798]
+- ceph: add ceph_change_snap_realm() helper (Jeffrey Layton) [2017798]
+- ceph: remove redundant initializations from mdsc and session (Jeffrey Layton) [2017798]
+- ceph: cancel delayed work instead of flushing on mdsc teardown (Jeffrey Layton) [2017798]
+- ceph: add a new vxattr to return auth mds for an inode (Jeffrey Layton) [2017798]
+- ceph: remove some defunct forward declarations (Jeffrey Layton) [2017798]
+- ceph: flush the mdlog before waiting on unsafe reqs (Jeffrey Layton) [2017798]
+- ceph: flush mdlog before umounting (Jeffrey Layton) [2017798]
+- ceph: make iterate_sessions a global symbol (Jeffrey Layton) [2017798]
+- ceph: make ceph_create_session_msg a global symbol (Jeffrey Layton) [2017798]
+- ceph: fix comment about short copies in ceph_write_end (Jeffrey Layton) [2017798]
+- ceph: fix memory leak on decode error in ceph_handle_caps (Jeffrey Layton) [2017798]
+
+* Mon Dec 06 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-25.rt21.25.el9]
+- x86: Pin task-stack in __get_wchan() (Chris von Recklinghausen) [2022169]
+- x86: Fix __get_wchan() for !STACKTRACE (Chris von Recklinghausen) [2022169]
+- sched: Add wrapper for get_wchan() to keep task blocked (Chris von Recklinghausen) [2022169]
+- x86: Fix get_wchan() to support the ORC unwinder (Chris von Recklinghausen) [2022169]
+- proc: Use task_is_running() for wchan in /proc/$pid/stat (Chris von Recklinghausen) [2022169]
+- leaking_addresses: Always print a trailing newline (Chris von Recklinghausen) [2022169]
+- Revert "proc/wchan: use printk format instead of lookup_symbol_name()" (Chris von Recklinghausen) [2022169]
+- sched: Fill unconditional hole induced by sched_entity (Chris von Recklinghausen) [2022169]
+- powerpc/bpf: Fix write protecting JIT code (Jiri Olsa) [2023618]
+- vfs: check fd has read access in kernel_read_file_from_fd() (Carlos Maiolino) [2022893]
+- Disable idmapped mounts (Alexey Gladkov) [2018141]
+- KVM: s390: Fix handle_sske page fault handling (Thomas Huth) [1870686]
+- KVM: s390: Simplify SIGP Set Arch handling (Thomas Huth) [1870686]
+- KVM: s390: pv: avoid stalls when making pages secure (Thomas Huth) [1870686]
+- KVM: s390: pv: avoid stalls for kvm_s390_pv_init_vm (Thomas Huth) [1870686]
+- KVM: s390: pv: avoid double free of sida page (Thomas Huth) [1870686]
+- KVM: s390: pv: add macros for UVC CC values (Thomas Huth) [1870686]
+- s390/uv: fully validate the VMA before calling follow_page() (Thomas Huth) [1870686]
+- s390/gmap: don't unconditionally call pte_unmap_unlock() in __gmap_zap() (Thomas Huth) [1870686]
+- s390/gmap: validate VMA in __gmap_zap() (Thomas Huth) [1870686]
+- KVM: s390: preserve deliverable_mask in __airqs_kick_single_vcpu (Thomas Huth) [1870686]
+- KVM: s390: index kvm->arch.idle_mask by vcpu_idx (Thomas Huth) [1870686]
+- KVM: s390: clear kicked_mask before sleeping again (Thomas Huth) [1870686]
+- KVM: s390: Function documentation fixes (Thomas Huth) [1870686]
+- s390/mm: fix kernel doc comments (Thomas Huth) [1870686]
+- KVM: s390: generate kvm hypercall functions (Thomas Huth) [1870686]
+- s390/vfio-ap: replace open coded locks for VFIO_GROUP_NOTIFY_SET_KVM notification (Thomas Huth) [1870686]
+- s390/vfio-ap: r/w lock for PQAP interception handler function pointer (Thomas Huth) [1870686]
+- KVM: Rename lru_slot to last_used_slot (Thomas Huth) [1870686]
+- s390/uv: de-duplicate checks for Protected Host Virtualization (Thomas Huth) [1870686]
+- s390/boot: disable Secure Execution in dump mode (Thomas Huth) [1870686]
+- s390/boot: move uv function declarations to boot/uv.h (Thomas Huth) [1870686]
+- s390/boot: move all linker symbol declarations from c to h files (Thomas Huth) [1870686]
+- redhat/configs: Remove CONFIG_INFINIBAND_I40IW (Kamal Heib) [1920720]
+
+* Thu Dec 02 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-24.rt21.24.el9]
+- perf test: Handle fd gaps in test__dso_data_reopen (Michael Petlan) [1937209]
+- perf tests vmlinux-kallsyms: Ignore hidden symbols (Michael Petlan) [1975103]
+- perf script: Fix PERF_SAMPLE_WEIGHT_STRUCT support (Michael Petlan) [2009378]
+- redhat/kernel.spec.template: Link perf with --export-dynamic (Michael Petlan) [2006775]
+- xfs: fix I_DONTCACHE (Carlos Maiolino) [2022435]
+- virtio: write back F_VERSION_1 before validate (Thomas Huth) [2008401]
+- net/tls: Fix flipped sign in tls_err_abort() calls (Sabrina Dubroca) [2022006]
+- net/tls: Fix flipped sign in async_wait.err assignment (Sabrina Dubroca) [2022006]
+- hyper-v: Replace uuid.h with types.h (Mohammed Gamal) [2008572]
+- Drivers: hv: vmbus: Remove unused code to check for subchannels (Mohammed Gamal) [2008572]
+- hv: hyperv.h: Remove unused inline functions (Mohammed Gamal) [2008572]
+- asm-generic/hyperv: provide cpumask_to_vpset_noself (Mohammed Gamal) [2008572]
+- asm-generic/hyperv: Add missing #include of nmi.h (Mohammed Gamal) [2008572]
+- x86/hyperv: Avoid erroneously sending IPI to 'self' (Mohammed Gamal) [2008572]
+- x86/hyperv: remove on-stack cpumask from hv_send_ipi_mask_allbutself (Mohammed Gamal) [2008572]
+- [s390] net/smc: improved fix wait on already cleared link (Mete Durlu) [1869652]
+- [s390] net/smc: fix 'workqueue leaked lock' in smc_conn_abort_work (Mete Durlu) [1869652]
+- [s390] net/smc: add missing error check in smc_clc_prfx_set() (Mete Durlu) [1869652]
+- cifs: enable SMB_DIRECT in RHEL9 (Ronnie Sahlberg) [1965209]
+- scsi: mpt3sas: Clean up some inconsistent indenting (Tomas Henzl) [1876119]
+- scsi: mpt3sas: Call cpu_relax() before calling udelay() (Tomas Henzl) [1876119]
+- scsi: mpt3sas: Introduce sas_ncq_prio_supported sysfs sttribute (Tomas Henzl) [1876119]
+- scsi: mpt3sas: Update driver version to 39.100.00.00 (Tomas Henzl) [1876119]
+- scsi: mpt3sas: Use firmware recommended queue depth (Tomas Henzl) [1876119]
+- scsi: mpt3sas: Bump driver version to 38.100.00.00 (Tomas Henzl) [1876119]
+- scsi: mpt3sas: Add io_uring iopoll support (Tomas Henzl) [1876119]
+- serial: 8250_lpss: Extract dw8250_do_set_termios() for common use (David Arcari) [1880032]
+- serial: 8250_lpss: Enable DMA on Intel Elkhart Lake (David Arcari) [1880032]
+- dmaengine: dw: Convert members to u32 in platform data (David Arcari) [1880032]
+- dmaengine: dw: Simplify DT property parser (David Arcari) [1880032]
+- dmaengine: dw: Remove error message from DT parsing code (David Arcari) [1880032]
+- dmaengine: dw: Program xBAR hardware for Elkhart Lake (David Arcari) [1880032]
+- vmxnet3: switch from 'pci_' to 'dma_' API (Kamal Heib) [2003297]
+- vmxnet3: update to version 6 (Kamal Heib) [2003297]
+- vmxnet3: increase maximum configurable mtu to 9190 (Kamal Heib) [2003297]
+- vmxnet3: set correct hash type based on rss information (Kamal Heib) [2003297]
+- vmxnet3: add support for ESP IPv6 RSS (Kamal Heib) [2003297]
+- vmxnet3: remove power of 2 limitation on the queues (Kamal Heib) [2003297]
+- vmxnet3: add support for 32 Tx/Rx queues (Kamal Heib) [2003297]
+- vmxnet3: prepare for version 6 changes (Kamal Heib) [2003297]
+
+* Tue Nov 30 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-23.rt21.23.el9]
+- PCI/VPD: Defer VPD sizing until first access (Myron Stowe) [2021298]
+- PCI/VPD: Use unaligned access helpers (Myron Stowe) [2021298]
+- PCI/VPD: Clean up public VPD defines and inline functions (Myron Stowe) [2021298]
+- cxgb4: Use pci_vpd_find_id_string() to find VPD ID string (Myron Stowe) [2021298]
+- PCI/VPD: Add pci_vpd_find_id_string() (Myron Stowe) [2021298]
+- PCI/VPD: Include post-processing in pci_vpd_find_tag() (Myron Stowe) [2021298]
+- PCI/VPD: Stop exporting pci_vpd_find_info_keyword() (Myron Stowe) [2021298]
+- PCI/VPD: Stop exporting pci_vpd_find_tag() (Myron Stowe) [2021298]
+- scsi: cxlflash: Search VPD with pci_vpd_find_ro_info_keyword() (Myron Stowe) [2021298]
+- cxgb4: Search VPD with pci_vpd_find_ro_info_keyword() (Myron Stowe) [2021298]
+- cxgb4: Remove unused vpd_param member ec (Myron Stowe) [2021298]
+- cxgb4: Validate VPD checksum with pci_vpd_check_csum() (Myron Stowe) [2021298]
+- bnxt: Search VPD with pci_vpd_find_ro_info_keyword() (Myron Stowe) [2021298]
+- bnxt: Read VPD with pci_vpd_alloc() (Myron Stowe) [2021298]
+- bnx2x: Search VPD with pci_vpd_find_ro_info_keyword() (Myron Stowe) [2021298]
+- bnx2x: Read VPD with pci_vpd_alloc() (Myron Stowe) [2021298]
+- bnx2: Replace open-coded byte swapping with swab32s() (Myron Stowe) [2021298]
+- bnx2: Search VPD with pci_vpd_find_ro_info_keyword() (Myron Stowe) [2021298]
+- sfc: falcon: Search VPD with pci_vpd_find_ro_info_keyword() (Myron Stowe) [2021298]
+- sfc: falcon: Read VPD with pci_vpd_alloc() (Myron Stowe) [2021298]
+- tg3: Search VPD with pci_vpd_find_ro_info_keyword() (Myron Stowe) [2021298]
+- tg3: Validate VPD checksum with pci_vpd_check_csum() (Myron Stowe) [2021298]
+- tg3: Read VPD with pci_vpd_alloc() (Myron Stowe) [2021298]
+- sfc: Search VPD with pci_vpd_find_ro_info_keyword() (Myron Stowe) [2021298]
+- sfc: Read VPD with pci_vpd_alloc() (Myron Stowe) [2021298]
+- PCI/VPD: Add pci_vpd_check_csum() (Myron Stowe) [2021298]
+- PCI/VPD: Add pci_vpd_find_ro_info_keyword() (Myron Stowe) [2021298]
+- PCI/VPD: Add pci_vpd_alloc() (Myron Stowe) [2021298]
+- PCI/VPD: Treat invalid VPD like missing VPD capability (Myron Stowe) [2021298]
+- PCI/VPD: Determine VPD size in pci_vpd_init() (Myron Stowe) [2021298]
+- PCI/VPD: Embed struct pci_vpd in struct pci_dev (Myron Stowe) [2021298]
+- PCI/VPD: Remove struct pci_vpd.valid member (Myron Stowe) [2021298]
+- PCI/VPD: Remove struct pci_vpd_ops (Myron Stowe) [2021298]
+- PCI/VPD: Reorder pci_read_vpd(), pci_write_vpd() (Myron Stowe) [2021298]
+- PCI/VPD: Remove struct pci_vpd.flag (Myron Stowe) [2021298]
+- PCI/VPD: Make pci_vpd_wait() uninterruptible (Myron Stowe) [2021298]
+- PCI/VPD: Remove pci_vpd_size() old_size argument (Myron Stowe) [2021298]
+- PCI/VPD: Allow access to valid parts of VPD if some is invalid (Myron Stowe) [2021298]
+- PCI/VPD: Don't check Large Resource Item Names for validity (Myron Stowe) [2021298]
+- PCI/VPD: Reject resource tags with invalid size (Myron Stowe) [2021298]
+- PCI/VPD: Treat initial 0xff as missing EEPROM (Myron Stowe) [2021298]
+- PCI/VPD: Check Resource Item Names against those valid for type (Myron Stowe) [2021298]
+- PCI/VPD: Correct diagnostic for VPD read failure (Myron Stowe) [2021298]
+
+* Mon Nov 29 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-22.rt21.22.el9]
+- Add automotive CI jobs (Michael Hofmann)
+- sched/scs: Reset the shadow stack when idle_task_exit (Phil Auld) [1992256]
+- sched/fair: Null terminate buffer when updating tunable_scaling (Phil Auld) [1992256]
+- sched/fair: Add ancestors of unthrottled undecayed cfs_rq (Phil Auld) [1981743 1992256]
+- cpufreq: schedutil: Destroy mutex before kobject_put() frees the memory (Phil Auld) [1992256]
+- sched/idle: Make the idle timer expire in hard interrupt context (Phil Auld) [1992256]
+- sched: Prevent balance_push() on remote runqueues (Phil Auld) [1992256]
+- sched/fair: Mark tg_is_idle() an inline in the !CONFIG_FAIR_GROUP_SCHED case (Phil Auld) [1992256]
+- sched/topology: Skip updating masks for non-online nodes (Phil Auld) [1992256]
+- sched: Skip priority checks with SCHED_FLAG_KEEP_PARAMS (Phil Auld) [1992256]
+- sched: Fix UCLAMP_FLAG_IDLE setting (Phil Auld) [1992256]
+- cpufreq: schedutil: Use kobject release() method to free sugov_tunables (Phil Auld) [1992256]
+- sched/deadline: Fix missing clock update in migrate_task_rq_dl() (Phil Auld) [1992256]
+- sched/fair: Avoid a second scan of target in select_idle_cpu (Phil Auld) [1992256]
+- sched/fair: Use prev instead of new target as recent_used_cpu (Phil Auld) [1992256]
+- sched: Replace deprecated CPU-hotplug functions. (Phil Auld) [1992256]
+- sched: Introduce dl_task_check_affinity() to check proposed affinity (Phil Auld) [1992256]
+- sched: Allow task CPU affinity to be restricted on asymmetric systems (Phil Auld) [1992256]
+- sched: Split the guts of sched_setaffinity() into a helper function (Phil Auld) [1992256]
+- sched: Introduce task_struct::user_cpus_ptr to track requested affinity (Phil Auld) [1992256]
+- sched: Reject CPU affinity changes based on task_cpu_possible_mask() (Phil Auld) [1992256]
+- cpuset: Cleanup cpuset_cpus_allowed_fallback() use in select_fallback_rq() (Phil Auld) [1992256]
+- cpuset: Honour task_cpu_possible_mask() in guarantee_online_cpus() (Phil Auld) [1992256]
+- cpuset: Don't use the cpu_possible_mask as a last resort for cgroup v1 (Phil Auld) [1992256]
+- sched: Introduce task_cpu_possible_mask() to limit fallback rq selection (Phil Auld) [1992256]
+- sched: Cgroup SCHED_IDLE support (Phil Auld) [1992256]
+- sched: Don't report SCHED_FLAG_SUGOV in sched_getattr() (Phil Auld) [1992256]
+- sched/deadline: Fix reset_on_fork reporting of DL tasks (Phil Auld) [1992256]
+- sched/numa: Fix is_core_idle() (Phil Auld) [1992256]
+- sched: remove redundant on_rq status change (Phil Auld) [1992256]
+- sched: Optimize housekeeping_cpumask() in for_each_cpu_and() (Phil Auld) [1992256]
+- sched/sysctl: Move extern sysctl declarations to sched.h (Phil Auld) [1992256]
+- sched/debug: Don't update sched_domain debug directories before sched_debug_init() (Phil Auld) [1992256]
+
+* Fri Nov 26 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-21.rt21.21.el9]
+- clocksource: Increase WATCHDOG_MAX_SKEW (Waiman Long) [2017164]
+- x86/hpet: Use another crystalball to evaluate HPET usability (Waiman Long) [2017164]
+- scsi: target: Fix the pgr/alua_support_store functions (Maurizio Lombardi) [2023439]
+- redhat: fix typo and make the output more silent for dist-git sync (Herton R. Krzesinski)
+- x86: ACPI: cstate: Optimize C3 entry on AMD CPUs (David Arcari) [1998526]
+- scsi: lpfc: Update lpfc version to 14.0.0.3 (Dick Kennedy) [2021327]
+- scsi: lpfc: Allow fabric node recovery if recovery is in progress before devloss (Dick Kennedy) [2021327]
+- scsi: lpfc: Fix link down processing to address NULL pointer dereference (Dick Kennedy) [2021327]
+- scsi: lpfc: Allow PLOGI retry if previous PLOGI was aborted (Dick Kennedy) [2021327]
+- scsi: lpfc: Fix use-after-free in lpfc_unreg_rpi() routine (Dick Kennedy) [2021327]
+- scsi: lpfc: Correct sysfs reporting of loop support after SFP status change (Dick Kennedy) [2021327]
+- scsi: lpfc: Wait for successful restart of SLI3 adapter during host sg_reset (Dick Kennedy) [2021327]
+- scsi: lpfc: Revert LOG_TRACE_EVENT back to LOG_INIT prior to driver_resource_setup() (Dick Kennedy) [2021327]
+- x86/Kconfig: Do not enable AMD_MEM_ENCRYPT_ACTIVE_BY_DEFAULT automatically (Prarit Bhargava) [2021200]
+- ucounts: Move get_ucounts from cred_alloc_blank to key_change_session_keyring (Alexey Gladkov) [2018142]
+- ucounts: Proper error handling in set_cred_ucounts (Alexey Gladkov) [2018142]
+- ucounts: Pair inc_rlimit_ucounts with dec_rlimit_ucoutns in commit_creds (Alexey Gladkov) [2018142]
+- ucounts: Fix signal ucount refcounting (Alexey Gladkov) [2018142]
+- x86/cpu: Fix migration safety with X86_BUG_NULL_SEL (Vitaly Kuznetsov) [2016959]
+- ip6_gre: Revert "ip6_gre: add validation for csum_start" (Guillaume Nault) [2014993]
+- ip_gre: validate csum_start only on pull (Guillaume Nault) [2014993]
+- redhat/configs: enable KEXEC_IMAGE_VERIFY_SIG for RHEL (Coiby Xu) [1994858]
+- redhat/configs: enable KEXEC_SIG for aarch64 RHEL (Coiby Xu) [1994858]
+- kernel.spec: add bpf_testmod.ko to kselftests/bpf (Viktor Malik) [2006318 2006319]
+- netfilter: Add deprecation notices for xtables (Phil Sutter) [1945179]
+- redhat: Add mark_driver_deprecated() (Phil Sutter) [1945179]
+
+* Wed Nov 24 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-20.rt21.20.el9]
+- powerpc/svm: Don't issue ultracalls if !mem_encrypt_active() (Herton R. Krzesinski) [2025186]
+
+* Mon Nov 22 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-19.rt21.19.el9]
+- net: core: don't call SIOCBRADD/DELIF for non-bridge devices (Ivan Vecera) [2008927]
+- net: bridge: fix ioctl old_deviceless bridge argument (Ivan Vecera) [2008927]
+- net: bridge: fix ioctl locking (Ivan Vecera) [2008927]
+- ethtool: Fix rxnfc copy to user buffer overflow (Ivan Vecera) [2008927]
+- net: bonding: move ioctl handling to private ndo operation (Ivan Vecera) [2008927]
+- net: bridge: move bridge ioctls out of .ndo_do_ioctl (Ivan Vecera) [2008927]
+- net: socket: return changed ifreq from SIOCDEVPRIVATE (Ivan Vecera) [2008927]
+- net: split out ndo_siowandev ioctl (Ivan Vecera) [2008927]
+- dev_ioctl: split out ndo_eth_ioctl (Ivan Vecera) [2008927]
+- dev_ioctl: pass SIOCDEVPRIVATE data separately (Ivan Vecera) [2008927]
+- wan: cosa: remove dead cosa_net_ioctl() function (Ivan Vecera) [2008927]
+- wan: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- ppp: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- sb1000: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- hippi: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- ip_tunnel: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- airo: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- hamradio: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- cxgb3: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- qeth: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- slip/plip: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- net: usb: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- fddi: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- eql: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- tehuti: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- hamachi: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- appletalk: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- bonding: use siocdevprivate (Ivan Vecera) [2008927]
+- tulip: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- phonet: use siocdevprivate (Ivan Vecera) [2008927]
+- bridge: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- hostap: use ndo_siocdevprivate (Ivan Vecera) [2008927]
+- staging: wlan-ng: use siocdevprivate (Ivan Vecera) [2008927]
+- staging: rtlwifi: use siocdevprivate (Ivan Vecera) [2008927]
+- net: split out SIOCDEVPRIVATE handling from dev_ioctl (Ivan Vecera) [2008927]
+- net: socket: rework compat_ifreq_ioctl() (Ivan Vecera) [2008927]
+- net: socket: simplify dev_ifconf handling (Ivan Vecera) [2008927]
+- net: socket: remove register_gifconf (Ivan Vecera) [2008927]
+- net: socket: rework SIOC?IFMAP ioctls (Ivan Vecera) [2008927]
+- ethtool: improve compat ioctl handling (Ivan Vecera) [2008927]
+- compat: make linux/compat.h available everywhere (Ivan Vecera) [2008927]
+
+* Fri Nov 19 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-18.rt21.18.el9]
+- CI: Add template for baseline gcov build (c9s repos) (Michael Hofmann)
+- PCI: vmd: depend on !UML (Myron Stowe) [1994932]
+- PCI: vmd: Do not disable MSI-X remapping if interrupt remapping is enabled by IOMMU (Myron Stowe) [1994932]
+- PCI: vmd: Assign a number to each VMD controller (Myron Stowe) [1994932]
+- PCI: VMD: ACPI: Make ACPI companion lookup work for VMD bus (Myron Stowe) [1994932]
+- swiotlb-xen: drop DEFAULT_NSLABS (Jerry Snitselaar) [2004348]
+- swiotlb-xen: arrange to have buffer info logged (Jerry Snitselaar) [2004348]
+- swiotlb-xen: drop leftover __ref (Jerry Snitselaar) [2004348]
+- swiotlb-xen: limit init retries (Jerry Snitselaar) [2004348]
+- swiotlb-xen: suppress certain init retries (Jerry Snitselaar) [2004348]
+- swiotlb-xen: maintain slab count properly (Jerry Snitselaar) [2004348]
+- swiotlb-xen: fix late init retry (Jerry Snitselaar) [2004348]
+- swiotlb-xen: avoid double free (Jerry Snitselaar) [2004348]
+- dma-debug: teach add_dma_entry() about DMA_ATTR_SKIP_CPU_SYNC (Jerry Snitselaar) [2004348]
+- dma-debug: fix sg checks in debug_dma_map_sg() (Jerry Snitselaar) [2004348]
+- dma-mapping: fix the kerneldoc for dma_map_sgtable() (Jerry Snitselaar) [2004348]
+- dma-debug: prevent an error message from causing runtime problems (Jerry Snitselaar) [2004348]
+- dma-mapping: fix the kerneldoc for dma_map_sg_attrs (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Drop "0x" prefix from PCI bus & device addresses (Jerry Snitselaar) [2004348]
+- iommu: Clarify default domain Kconfig (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Fix a deadlock in intel_svm_drain_prq() (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Fix PASID leak in intel_svm_unbind_mm() (Jerry Snitselaar) [2004348]
+- iommu/amd: Remove iommu_init_ga() (Jerry Snitselaar) [2004348]
+- iommu/amd: Relocate GAMSup check to early_enable_iommus (Jerry Snitselaar) [2004348]
+- iommu/io-pgtable: Abstract iommu_iotlb_gather access (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Add present bit check in pasid entry setup helpers (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Use pasid_pte_is_present() helper function (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Drop the kernel doc annotation (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Allow devices to have more than 32 outstanding PRs (Jerry Snitselaar) [1921363]
+- iommu/vt-d: Preset A/D bits for user space DMA usage (Jerry Snitselaar) [2004348]
+- iomm/vt-d: Enable Intel IOMMU scalable mode by default (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Refactor Kconfig a bit (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Remove unnecessary oom message (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Update the virtual command related registers (Jerry Snitselaar) [2004348]
+- iommu: Allow enabling non-strict mode dynamically (Jerry Snitselaar) [2004348]
+- iommu: Merge strictness and domain type configs (Jerry Snitselaar) [2004348]
+- iommu: Only log strictness for DMA domains (Jerry Snitselaar) [2004348]
+- iommu: Expose DMA domain strictness via sysfs (Jerry Snitselaar) [2004348]
+- iommu: Express DMA strictness via the domain type (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Prepare for multiple DMA domain types (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu: Prepare for multiple DMA domain types (Jerry Snitselaar) [2004348]
+- iommu/amd: Prepare for multiple DMA domain types (Jerry Snitselaar) [2004348]
+- iommu: Introduce explicit type for non-strict DMA domains (Jerry Snitselaar) [2004348]
+- iommu/io-pgtable: Remove non-strict quirk (Jerry Snitselaar) [2004348]
+- iommu: Indicate queued flushes via gather data (Jerry Snitselaar) [2004348]
+- iommu/dma: Remove redundant "!dev" checks (Jerry Snitselaar) [2004348]
+- iommu/virtio: Drop IOVA cookie management (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Drop IOVA cookie management (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu: Drop IOVA cookie management (Jerry Snitselaar) [2004348]
+- iommu/amd: Drop IOVA cookie management (Jerry Snitselaar) [2004348]
+- iommu: Pull IOVA cookie management into the core (Jerry Snitselaar) [2004348]
+- iommu/amd: Remove stale amd_iommu_unmap_flush usage (Jerry Snitselaar) [2004348]
+- iommu/amd: Use only natural aligned flushes in a VM (Jerry Snitselaar) [2004348]
+- iommu/amd: Sync once for scatter-gather operations (Jerry Snitselaar) [2004348]
+- iommu/amd: Tailored gather logic for AMD (Jerry Snitselaar) [2004348]
+- iommu: Factor iommu_iotlb_gather_is_disjoint() out (Jerry Snitselaar) [2004348]
+- iommu: Improve iommu_iotlb_gather helpers (Jerry Snitselaar) [2004348]
+- iommu/amd: Do not use flush-queue when NpCache is on (Jerry Snitselaar) [2004348]
+- iommu/amd: Selective flush on unmap (Jerry Snitselaar) [2004348]
+- iommu/amd: Fix printing of IOMMU events when rate limiting kicks in (Jerry Snitselaar) [2004348]
+- iommu/amd: Convert from atomic_t to refcount_t on pasid_state->count (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu: Fix missing unlock on error in arm_smmu_device_group() (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu-v3: Stop pre-zeroing batch commands (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu-v3: Extract reusable function __arm_smmu_cmdq_skip_err() (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu-v3: Add and use static helper function arm_smmu_get_cmdq() (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu-v3: Add and use static helper function arm_smmu_cmdq_issue_cmd_with_sync() (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu-v3: Use command queue batching helpers to improve performance (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu: Optimize ->tlb_flush_walk() for qcom implementation (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu: Fix race condition during iommu_group creation (Jerry Snitselaar) [2004348]
+- iommu: Fix race condition during default domain allocation (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu: Add clk_bulk_{prepare/unprepare} to system pm callbacks (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu-v3: Remove some unneeded init in arm_smmu_cmdq_issue_cmdlist() (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu-v3: Implement the map_pages() IOMMU driver callback (Jerry Snitselaar) [1971978]
+- iommu/arm-smmu-v3: Implement the unmap_pages() IOMMU driver callback (Jerry Snitselaar) [1971978]
+- iommu/vt-d: Move clflush'es from iotlb_sync_map() to map_pages() (Jerry Snitselaar) [1971978]
+- iommu/vt-d: Implement map/unmap_pages() iommu_ops callback (Jerry Snitselaar) [1971978]
+- iommu/vt-d: Report real pgsize bitmap to iommu core (Jerry Snitselaar) [1971978]
+- iommu: Streamline iommu_iova_to_phys() (Jerry Snitselaar) [2004348]
+- iommu: Remove mode argument from iommu_set_dma_strict() (Jerry Snitselaar) [2004348]
+- redhat/configs: Use new iommu default dma config options (Jerry Snitselaar) [2004348]
+- iommu/amd: Add support for IOMMU default DMA mode build options (Jerry Snitselaar) [2004348]
+- iommu/vt-d: Add support for IOMMU default DMA mode build options (Jerry Snitselaar) [2004348]
+- iommu: Enhance IOMMU default DMA mode build options (Jerry Snitselaar) [2004348]
+- iommu: Print strict or lazy mode at init time (Jerry Snitselaar) [2004348]
+- iommu: Deprecate Intel and AMD cmdline methods to enable strict mode (Jerry Snitselaar) [2004348]
+- iommu/arm-smmu: Implement the map_pages() IOMMU driver callback (Jerry Snitselaar) [1971978]
+- iommu/arm-smmu: Implement the unmap_pages() IOMMU driver callback (Jerry Snitselaar) [1971978]
+- iommu/io-pgtable-arm-v7s: Implement arm_v7s_map_pages() (Jerry Snitselaar) [1971978]
+- iommu/io-pgtable-arm-v7s: Implement arm_v7s_unmap_pages() (Jerry Snitselaar) [1971978]
+- iommu/io-pgtable-arm: Implement arm_lpae_map_pages() (Jerry Snitselaar) [1971978]
+- iommu/io-pgtable-arm: Implement arm_lpae_unmap_pages() (Jerry Snitselaar) [1971978]
+- iommu/io-pgtable-arm: Prepare PTE methods for handling multiple entries (Jerry Snitselaar) [1971978]
+- iommu/io-pgtable: Introduce map_pages() as a page table op (Jerry Snitselaar) [1971978]
+- iommu/io-pgtable: Introduce unmap_pages() as a page table op (Jerry Snitselaar) [1971978]
+- iommu: Add support for the map_pages() callback (Jerry Snitselaar) [1971978]
+- iommu: Hook up '->unmap_pages' driver callback (Jerry Snitselaar) [1971978]
+- iommu: Split 'addr_merge' argument to iommu_pgsize() into separate parts (Jerry Snitselaar) [1971978]
+- iommu: Use bitmap to calculate page size in iommu_pgsize() (Jerry Snitselaar) [1971978]
+- iommu: Add a map_pages() op for IOMMU drivers (Jerry Snitselaar) [1971978]
+- iommu: Add an unmap_pages() op for IOMMU drivers (Jerry Snitselaar) [1971978]
+- swiotlb: use depends on for DMA_RESTRICTED_POOL (Jerry Snitselaar) [2004348]
+- swiotlb: Free tbl memory in swiotlb_exit() (Jerry Snitselaar) [2004348]
+- swiotlb: Emit diagnostic in swiotlb_exit() (Jerry Snitselaar) [2004348]
+- swiotlb: Convert io_default_tlb_mem to static allocation (Jerry Snitselaar) [2004348]
+- swiotlb: add overflow checks to swiotlb_bounce (Jerry Snitselaar) [2004348]
+- swiotlb: fix implicit debugfs declarations (Jerry Snitselaar) [2004348]
+- swiotlb: Add restricted DMA pool initialization (Jerry Snitselaar) [2004348]
+- redhat/configs: Add CONFIG_DMA_RESTRICTED_POOL (Jerry Snitselaar) [2004348]
+- swiotlb: Add restricted DMA alloc/free support (Jerry Snitselaar) [2004348]
+- swiotlb: Refactor swiotlb_tbl_unmap_single (Jerry Snitselaar) [2004348]
+- swiotlb: Move alloc_size to swiotlb_find_slots (Jerry Snitselaar) [2004348]
+- swiotlb: Use is_swiotlb_force_bounce for swiotlb data bouncing (Jerry Snitselaar) [2004348]
+- swiotlb: Update is_swiotlb_active to add a struct device argument (Jerry Snitselaar) [2004348]
+- swiotlb: Update is_swiotlb_buffer to add a struct device argument (Jerry Snitselaar) [2004348]
+- swiotlb: Set dev->dma_io_tlb_mem to the swiotlb pool used (Jerry Snitselaar) [2004348]
+- swiotlb: Refactor swiotlb_create_debugfs (Jerry Snitselaar) [2004348]
+- swiotlb: Refactor swiotlb init functions (Jerry Snitselaar) [2004348]
+- dma-mapping: make the global coherent pool conditional (Jerry Snitselaar) [2004348]
+- dma-mapping: add a dma_init_global_coherent helper (Jerry Snitselaar) [2004348]
+- dma-mapping: simplify dma_init_coherent_memory (Jerry Snitselaar) [2004348]
+- dma-mapping: allow using the global coherent pool for !ARM (Jerry Snitselaar) [2004348]
+- dma-direct: add support for dma_coherent_default_memory (Jerry Snitselaar) [2004348]
+- dma-mapping: return an unsigned int from dma_map_sg{,_attrs} (Jerry Snitselaar) [2004348]
+- dma-mapping: disallow .map_sg operations from returning zero on error (Jerry Snitselaar) [2004348]
+- dma-mapping: return error code from dma_dummy_map_sg() (Jerry Snitselaar) [2004348]
+- xen: swiotlb: return error code from xen_swiotlb_map_sg() (Jerry Snitselaar) [2004348]
+- s390/pci: don't set failed sg dma_address to DMA_MAPPING_ERROR (Jerry Snitselaar) [2004348]
+- s390/pci: return error code from s390_dma_map_sg() (Jerry Snitselaar) [2004348]
+- powerpc/iommu: don't set failed sg dma_address to DMA_MAPPING_ERROR (Jerry Snitselaar) [2004348]
+- powerpc/iommu: return error code from .map_sg() ops (Jerry Snitselaar) [2004348]
+- iommu/dma: return error code from iommu_dma_map_sg() (Jerry Snitselaar) [2004348]
+- iommu: return full error code from iommu_map_sg[_atomic]() (Jerry Snitselaar) [2004348]
+- dma-direct: return appropriate error code from dma_direct_map_sg() (Jerry Snitselaar) [2004348]
+- dma-mapping: allow map_sg() ops to return negative error codes (Jerry Snitselaar) [2004348]
+- dma-debug: fix debugfs initialization order (Jerry Snitselaar) [2004348]
+- dma-debug: use memory_intersects() directly (Jerry Snitselaar) [2004348]
+
+* Wed Nov 17 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-17.rt21.17.el9]
+- net: mana: Support hibernation and kexec (Mohammed Gamal) [2011883]
+- net: mana: Improve the HWC error handling (Mohammed Gamal) [2011883]
+- net: mana: Report OS info to the PF driver (Mohammed Gamal) [2011883]
+- net: mana: Fix the netdev_err()'s vPort argument in mana_init_port() (Mohammed Gamal) [2011883]
+- net: mana: Allow setting the number of queues while the NIC is down (Mohammed Gamal) [2011883]
+- net: mana: Fix error handling in mana_create_rxq() (Mohammed Gamal) [2011883]
+- net: mana: Use kcalloc() instead of kzalloc() (Mohammed Gamal) [2011883]
+- net: mana: Prefer struct_size over open coded arithmetic (Mohammed Gamal) [2011883]
+- net: mana: Add WARN_ON_ONCE in case of CQE read overflow (Mohammed Gamal) [2011883]
+- net: mana: Add support for EQ sharing (Mohammed Gamal) [2011883]
+- net: mana: Move NAPI from EQ to CQ (Mohammed Gamal) [2011883]
+- PCI: hv: Fix sleep while in non-sleep context when removing child devices from the bus (Mohammed Gamal) [2008571]
+- objtool: Remove redundant 'len' field from struct section (C. Erastus Toe) [2002440]
+- objtool: Make .altinstructions section entry size consistent (C. Erastus Toe) [2002440]
+- s390/topology: fix topology information when calling cpu hotplug notifiers (Phil Auld) [2003998]
+- fs: remove leftover comments from mandatory locking removal (Jeffrey Layton) [2017438]
+- locks: remove changelog comments (Jeffrey Layton) [2017438]
+- docs: fs: locks.rst: update comment about mandatory file locking (Jeffrey Layton) [2017438]
+- Documentation: remove reference to now removed mandatory-locking doc (Jeffrey Layton) [2017438]
+- locks: remove LOCK_MAND flock lock support (Jeffrey Layton) [2017438]
+- fs: clean up after mandatory file locking support removal (Jeffrey Layton) [2017438]
+- fs: remove mandatory file locking support (Jeffrey Layton) [2017438]
+- fcntl: fix potential deadlock for &fasync_struct.fa_lock (Jeffrey Layton) [2017438]
+- fcntl: fix potential deadlocks for &fown_struct.lock (Jeffrey Layton) [2017438]
+- KVM: s390: Enable specification exception interpretation (Thomas Huth) [2001770]
+- redhat/configs: enable CONFIG_BCMGENET as module (Joel Savitz) [2011025]
+
+* Mon Nov 15 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-16.rt21.16.el9]
+- CI: Add template for baseline gcov build for RHEL (Israel Santana Aleman)
+- redhat/configs: Enable Nitro Enclaves on Aarch64 (Vitaly Kuznetsov) [2001582]
+- nitro_enclaves: Add fixes for checkpatch blank line reports (Vitaly Kuznetsov) [2001582]
+- nitro_enclaves: Add fixes for checkpatch spell check reports (Vitaly Kuznetsov) [2001582]
+- nitro_enclaves: Add fixes for checkpatch match open parenthesis reports (Vitaly Kuznetsov) [2001582]
+- nitro_enclaves: Update copyright statement to include 2021 (Vitaly Kuznetsov) [2001582]
+- nitro_enclaves: Add fix for the kernel-doc report (Vitaly Kuznetsov) [2001582]
+- nitro_enclaves: Update documentation for Arm64 support (Vitaly Kuznetsov) [2001582]
+- nitro_enclaves: Enable Arm64 support (Vitaly Kuznetsov) [2001582]
+- redhat/configs: Enable Hyper-V support on ARM (Vitaly Kuznetsov) [1949613]
+- redhat/configs: enable CONFIG_INPUT_KEYBOARD for AARCH64 (Vitaly Kuznetsov) [1949613]
+- Drivers: hv: Enable Hyper-V code to be built on ARM64 (Vitaly Kuznetsov) [1949613]
+- arm64: efi: Export screen_info (Vitaly Kuznetsov) [1949613]
+- arm64: hyperv: Initialize hypervisor on boot (Vitaly Kuznetsov) [1949613]
+- arm64: hyperv: Add panic handler (Vitaly Kuznetsov) [1949613]
+- arm64: hyperv: Add Hyper-V hypercall and register access utilities (Vitaly Kuznetsov) [1949613]
+- PCI: hv: Turn on the host bridge probing on ARM64 (Vitaly Kuznetsov) [1949613]
+- PCI: hv: Set up MSI domain at bridge probing time (Vitaly Kuznetsov) [1949613]
+- PCI: hv: Set ->domain_nr of pci_host_bridge at probing time (Vitaly Kuznetsov) [1949613]
+- PCI: hv: Generify PCI probing (Vitaly Kuznetsov) [1949613]
+- arm64: PCI: Support root bridge preparation for Hyper-V (Vitaly Kuznetsov) [1949613]
+- arm64: PCI: Restructure pcibios_root_bridge_prepare() (Vitaly Kuznetsov) [1949613]
+- PCI: Support populating MSI domains of root buses via bridges (Vitaly Kuznetsov) [1949613]
+- PCI: Introduce domain_nr in pci_host_bridge (Vitaly Kuznetsov) [1949613]
+- drivers: hv: Decouple Hyper-V clock/timer code from VMbus drivers (Vitaly Kuznetsov) [1949613]
+- Drivers: hv: Move Hyper-V misc functionality to arch-neutral code (Vitaly Kuznetsov) [1949613]
+- Drivers: hv: Add arch independent default functions for some Hyper-V handlers (Vitaly Kuznetsov) [1949613]
+- Drivers: hv: Make portions of Hyper-V init code be arch neutral (Vitaly Kuznetsov) [1949613]
+- asm-generic/hyperv: Add missing #include of nmi.h (Vitaly Kuznetsov) [1949613]
+- PCI: hv: Support for create interrupt v3 (Vitaly Kuznetsov) [1949613]
+- x86_64: Enable Elkhart Lake Quadrature Encoder Peripheral support (Prarit Bhargava) [1874997]
+
+* Thu Nov 11 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-15.rt21.15.el9]
+- scsi: lpfc: Fix memory overwrite during FC-GS I/O abort handling (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix gcc -Wstringop-overread warning, again (Dick Kennedy) [1879528]
+- scsi: lpfc: Use correct scnprintf() limit (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix sprintf() overflow in lpfc_display_fpin_wwpn() (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix compilation errors on kernels with no CONFIG_DEBUG_FS (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix CPU to/from endian warnings introduced by ELS processing (Dick Kennedy) [1879528]
+- scsi: lpfc: Update lpfc version to 14.0.0.2 (Dick Kennedy) [1879528]
+- scsi: lpfc: Improve PBDE checks during SGL processing (Dick Kennedy) [1879528]
+- scsi: lpfc: Zero CGN stats only during initial driver load and stat reset (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix I/O block after enabling managed congestion mode (Dick Kennedy) [1879528]
+- scsi: lpfc: Adjust bytes received vales during cmf timer interval (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix EEH support for NVMe I/O (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix FCP I/O flush functionality for TMF routines (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix NVMe I/O failover to non-optimized path (Dick Kennedy) [1879528]
+- scsi: lpfc: Don't remove ndlp on PRLI errors in P2P mode (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix rediscovery of tape device after LIP (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix hang on unload due to stuck fport node (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix premature rpi release for unsolicited TPLS and LS_RJT (Dick Kennedy) [1879528]
+- scsi: lpfc: Don't release final kref on Fport node while ABTS outstanding (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix list_add() corruption in lpfc_drain_txq() (Dick Kennedy) [1879528]
+- scsi: fc: Add EDC ELS definition (Dick Kennedy) [1879528]
+- scsi: lpfc: Copyright updates for 14.0.0.1 patches (Dick Kennedy) [1879528]
+- scsi: lpfc: Update lpfc version to 14.0.0.1 (Dick Kennedy) [1879528]
+- scsi: lpfc: Add bsg support for retrieving adapter cmf data (Dick Kennedy) [1879528]
+- scsi: lpfc: Add cmf_info sysfs entry (Dick Kennedy) [1879528]
+- scsi: lpfc: Add debugfs support for cm framework buffers (Dick Kennedy) [1879528]
+- scsi: lpfc: Add support for maintaining the cm statistics buffer (Dick Kennedy) [1879528]
+- scsi: lpfc: Add rx monitoring statistics (Dick Kennedy) [1879528]
+- scsi: lpfc: Add support for the CM framework (Dick Kennedy) [1879528]
+- scsi: lpfc: Add cmfsync WQE support (Dick Kennedy) [1879528]
+- scsi: lpfc: Add support for cm enablement buffer (Dick Kennedy) [1879528]
+- scsi: lpfc: Add cm statistics buffer support (Dick Kennedy) [1879528]
+- scsi: lpfc: Add EDC ELS support (Dick Kennedy) [1879528]
+- scsi: lpfc: Expand FPIN and RDF receive logging (Dick Kennedy) [1879528]
+- scsi: lpfc: Add MIB feature enablement support (Dick Kennedy) [1879528]
+- scsi: lpfc: Add SET_HOST_DATA mbox cmd to pass date/time info to firmware (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix possible ABBA deadlock in nvmet_xri_aborted() (Dick Kennedy) [1879528]
+- scsi: lpfc: Remove redundant assignment to pointer pcmd (Dick Kennedy) [1879528]
+- scsi: lpfc: Copyright updates for 14.0.0.0 patches (Dick Kennedy) [1879528]
+- scsi: lpfc: Update lpfc version to 14.0.0.0 (Dick Kennedy) [1879528]
+- scsi: lpfc: Add 256 Gb link speed support (Dick Kennedy) [1879528]
+- scsi: lpfc: Revise Topology and RAS support checks for new adapters (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix cq_id truncation in rq create (Dick Kennedy) [1879528]
+- scsi: lpfc: Add PCI ID support for LPe37000/LPe38000 series adapters (Dick Kennedy) [1879528]
+- scsi: lpfc: Copyright updates for 12.8.0.11 patches (Dick Kennedy) [1879528]
+- scsi: lpfc: Update lpfc version to 12.8.0.11 (Dick Kennedy) [1879528]
+- scsi: lpfc: Skip issuing ADISC when node is in NPR state (Dick Kennedy) [1879528]
+- scsi: lpfc: Skip reg_vpi when link is down for SLI3 in ADISC cmpl path (Dick Kennedy) [1879528]
+- scsi: lpfc: Call discovery state machine when handling PLOGI/ADISC completions (Dick Kennedy) [1879528]
+- scsi: lpfc: Delay unregistering from transport until GIDFT or ADISC completes (Dick Kennedy) [1879528]
+- scsi: lpfc: Enable adisc discovery after RSCN by default (Dick Kennedy) [1879528]
+- scsi: lpfc: Use PBDE feature enabled bit to determine PBDE support (Dick Kennedy) [1879528]
+- scsi: lpfc: Clear outstanding active mailbox during PCI function reset (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix KASAN slab-out-of-bounds in lpfc_unreg_rpi() routine (Dick Kennedy) [1879528]
+- scsi: lpfc: Remove REG_LOGIN check requirement to issue an ELS RDF (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix memory leaks in error paths while issuing ELS RDF/SCR request (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix NULL ptr dereference with NPIV ports for RDF handling (Dick Kennedy) [1879528]
+- scsi: lpfc: Keep NDLP reference until after freeing the IOCB after ELS handling (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix target reset handler from falsely returning FAILURE (Dick Kennedy) [1879528]
+- scsi: lpfc: Discovery state machine fixes for LOGO handling (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix function description comments for vmid routines (Dick Kennedy) [1879528]
+- scsi: lpfc: Improve firmware download logging (Dick Kennedy) [1879528]
+- scsi: lpfc: Remove use of kmalloc() in trace event logging (Dick Kennedy) [1879528]
+- scsi: lpfc: Fix NVMe support reporting in log message (Dick Kennedy) [1879528]
+
+* Thu Nov 11 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-14.rt21.14.el9]
+- evm: mark evm_fixmode as __ro_after_init (Bruno Meneguele) [2017160]
+- IMA: remove -Wmissing-prototypes warning (Bruno Meneguele) [2017160]
+- perf flamegraph: flamegraph.py script improvements (Michael Petlan) [2010271]
+- redhat/configs/evaluate_configs: insert EMPTY tags at correct place (Jan Stancek) [2015082]
+- redhat/configs/evaluate_configs: walk cfgvariants line by line (Jan Stancek) [2015082]
+- redhat/configs: create a separate config for gcov options (Jan Stancek) [2015082]
+- redhat/kernel.spec.template: don't hardcode gcov arches (Jan Stancek) [2015082]
+- i40e: fix endless loop under rtnl (Stefan Assmann) [1992939]
+- selftests/bpf: Use nanosleep tracepoint in perf buffer test (Jiri Olsa) [2006310]
+- selftests/bpf: Fix possible/online index mismatch in perf_buffer test (Jiri Olsa) [2006310]
+- selftests/bpf: Fix perf_buffer test on system with offline cpus (Jiri Olsa) [2006310]
+- KVM: x86: Fix stack-out-of-bounds memory access from ioapic_write_indirect() (Vitaly Kuznetsov) [1965145]
+- selftest/bpf: Switch recursion test to use htab_map_delete_elem (Jiri Olsa) [2006313]
+
+* Tue Nov 09 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-13.rt21.13.el9]
 - futex: Remove unused variable 'vpid' in futex_proxy_trylock_atomic() (Waiman Long) [2007032]
 - futex: Prevent inconsistent state and exit race (Waiman Long) [2007032]
 - locking/ww_mutex: Initialize waiter.ww_ctx properly (Waiman Long) [2007032]
@@ -5092,7 +6083,7 @@ fi
 - locking/mutex: Fix HANDOFF condition (Waiman Long) [2007032]
 - locking/mutex: Use try_cmpxchg() (Waiman Long) [2007032]
 
-* Thu Nov 04 2021 Jarod Wilson <jarod@redhat.com> [5.14.0-12.el9]
+* Fri Nov 05 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-12.rt21.12.el9]
 - redhat: make dist-srpm-gcov add to BUILDOPTS (Jan Stancek) [2017628]
 - redhat: Fix dist-srpm-gcov (Jan Stancek) [2017628]
 - s390: report more CPU capabilities (Robin Dapp) [2012095]
@@ -5102,18 +6093,18 @@ fi
 - libbpf: Ignore STT_SECTION symbols in 'maps' section (Jiri Olsa) [1998266]
 - selftests, bpf: test_lwt_ip_encap: Really disable rp_filter (Jiri Benc) [2006328]
 
-* Thu Oct 28 2021 Herton R. Krzesinski <herton@redhat.com> [5.14.0-11.el9]
+* Fri Oct 29 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-11.rt21.11.el9]
 - selinux: remove the SELinux lockdown implementation (Ondrej Mosnacek) [1940843 1945581]
 - bpf: Fix integer overflow in prealloc_elems_and_freelist() (Yauheni Kaliuta) [2010494] {CVE-2021-41864}
 - seltests: bpf: test_tunnel: Use ip neigh (Jiri Benc) [2006326]
 
-* Tue Oct 26 2021 Herton R. Krzesinski <herton@redhat.com> [5.14.0-10.el9]
+* Wed Oct 27 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-10.rt21.10.el9]
 - block: return ELEVATOR_DISCARD_MERGE if possible (Ming Lei) [1991958]
 - blk-mq: avoid to iterate over stale request (Ming Lei) [2009110]
 - redhat/configs: enable CONFIG_IMA_WRITE_POLICY (Bruno Meneguele) [2006320]
 - CI: Update deprecated configs (Veronika Kabatova)
 
-* Wed Oct 20 2021 Herton R. Krzesinski <herton@redhat.com> [5.14.0-9.el9]
+* Mon Oct 25 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-9.rt21.9.el9]
 - powerpc/pseries: Prevent free CPU ids being reused on another node (Desnes A. Nunes do Rosario) [2004809]
 - pseries/drmem: update LMBs after LPM (Desnes A. Nunes do Rosario) [2004809]
 - powerpc/numa: Consider the max NUMA node for migratable LPAR (Desnes A. Nunes do Rosario) [2004809]
@@ -5126,7 +6117,7 @@ fi
 - selftests: bpf: disable test_bpftool_build.sh (Jiri Benc) [2006359]
 - selftests: add option to skip specific tests in RHEL (Jiri Benc) [2006359]
 
-* Fri Oct 15 2021 Herton R. Krzesinski <herton@redhat.com> [5.14.0-8.el9]
+* Mon Oct 18 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-8.rt21.8.el9]
 - selftests/powerpc: Add scv versions of the basic TM syscall tests (Desnes A. Nunes do Rosario) [1986651]
 - powerpc/64s: system call scv tabort fix for corrupt irq soft-mask state (Desnes A. Nunes do Rosario) [1986651]
 - mm/swap: consider max pages in iomap_swapfile_add_extent (Carlos Maiolino) [2005191]
@@ -5149,7 +6140,8 @@ fi
 - redhat/Makefile: Make kernel-local global (Prarit Bhargava) [2009545]
 - redhat/Makefile: Use flavors file (Prarit Bhargava) [2009545]
 
-* Mon Oct 11 2021 Herton R. Krzesinski <herton@redhat.com> [5.14.0-7.el9]
+* Tue Oct 12 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-7.rt21.7.el9]
+- locking/lockdep: Set sane defaults for lockdep entries on kernel-rt (Juri Lelli) [1990778]
 - redhat: Enable Nitro Enclaves driver on x86 for real (Vitaly Kuznetsov) [2011739]
 - redhat/.gitignore: Add rhel9 KABI files (Prarit Bhargava) [2009489]
 - hwmon: (k10temp) Add support for yellow carp (David Arcari) [1987069]
@@ -5162,7 +6154,7 @@ fi
 - Revert "bpf, selftests: Disable tests that need clang13" (Jiri Benc) [2004012]
 - selftests, bpf: Fix makefile dependencies on libbpf (Jiri Benc) [2004012]
 
-* Fri Oct 08 2021 Herton R. Krzesinski <herton@redhat.com> [5.14.0-6.el9]
+* Mon Oct 11 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-6.rt21.6.el9]
 - pinctrl: Bulk conversion to generic_handle_domain_irq() (David Arcari) [2000232]
 - pinctrl: amd: Handle wake-up interrupt (David Arcari) [2000232]
 - pinctrl: amd: Add irq field data (David Arcari) [2000232]
@@ -5171,13 +6163,7 @@ fi
 - redhat/configs: Disable FIREWIRE (Prarit Bhargava) [1871862]
 - Enable e1000 in rhel9 as unsupported (Ken Cox) [2002344]
 
-* Mon Oct 04 2021 Jan Stancek <jstancek@redhat.com> [5.14.0-1.6.1.el9]
-- Revert "redhat: define _rhel variable because pesign macro now needs it" (Jan Stancek)
-- redhat: switch secureboot kernel image signing to release keys (Jan Stancek)
-- redhat/configs: Disable FIREWIRE (Prarit Bhargava) [1871862]
-- Enable e1000 in rhel9 as unsupported (Ken Cox) [2002344]
-
-* Thu Sep 30 2021 Herton R. Krzesinski <herton@redhat.com> [5.14.0-5.el9]
+* Fri Oct 01 2021 Juri Lelli <juri.lelli@redhat.com> [5.14.0-5.rt21.5.el9]
 - redhat/configs: enable CONFIG_SQUASHFS_ZSTD which is already enabled in Fedora 34 (Tao Liu) [1998953]
 - fs: dlm: fix return -EINTR on recovery stopped (Alexander Aring) [2004213]
 - redhat: replace redhatsecureboot303 signing key with redhatsecureboot601 (Jan Stancek) [2002499]
@@ -5191,21 +6177,7 @@ fi
 - redhat/configs: remove conflicting SYSTEM_BLACKLIST_KEYRING (Bruno Meneguele) [2002350]
 - Enable "inter server to server" NFSv4.2 COPY (Steve Dickson) [1487367]
 
-* Wed Sep 29 2021 Jan Stancek <jstancek@redhat.com> [5.14.0-1.5.1.el9]
-- fs: dlm: fix return -EINTR on recovery stopped (Alexander Aring) [2004213]
-- redhat/configs: Update configs for secure IPL (Claudio Imbrenda) [1976884]
-- redhat: replace redhatsecureboot303 signing key with redhatsecureboot601 (Jan Stancek) [2002499]
-- redhat: define _rhel variable because pesign macro now needs it (Jan Stancek) [2002499]
-- redhat: drop certificates that were deprecated after GRUB's BootHole flaw (Jan Stancek) [1994849]
-- redhat: correct file name of redhatsecurebootca1 (Jan Stancek) [2002499]
-- redhat: align file names with names of signing keys for ppc and s390 (Jan Stancek) [2002499]
-
-* Mon Sep 27 2021 Jan Stancek <jstancek@redhat.com> [5.14.0-1.4.1.el9]
-- redhat: restore sublevel in changelog (Jan Stancek)
-- fs: dlm: avoid comms shutdown delay in release_lockspace (Alexander Aring) [1994749]
-- redhat/configs: Enable CONFIG_BLK_CGROUP_IOLATENCY & CONFIG_BLK_CGROUP_FC_APPID (Waiman Long) [1996675]
-
-* Wed Sep 22 2021 Herton R. Krzesinski <herton@redhat.com> [5.14-4.el9]
+* Thu Sep 23 2021 Juri Lelli <juri.lelli@redhat.com> [5.14-4.rt21.4.el9]
 - Drivers: hv: vmbus: Fix kernel crash upon unbinding a device from uio_hv_generic driver (Vitaly Kuznetsov) [1999535]
 - ipc: replace costly bailout check in sysvipc_find_ipc() (Rafael Aquini) [1987130 2003270] {CVE-2021-3669}
 - redhat/configs: Disable CONFIG_DRM_VMWGFX on aarch64 (Michel Dänzer) [1996993]
@@ -5226,29 +6198,8 @@ fi
 - iscsi_ibft: fix crash due to KASLR physical memory remapping (Maurizio Lombardi) [1963801]
 - redhat: fix chronological order in the changelog file (Herton R. Krzesinski)
 
-* Wed Sep 22 2021 Jan Stancek <jstancek@redhat.com> [5.14.0-1.3.1.el9]
-- redhat/configs: remove conflicting SYSTEM_BLACKLIST_KEYRING (Bruno Meneguele) [2002350]
-- Enable "inter server to server" NFSv4.2 COPY (Steve Dickson) [1487367]
-
-* Fri Sep 17 2021 Jan Stancek <jstancek@redhat.com> [5.14-1.2.1.el9]
-- redhat/configs: Disable CONFIG_DRM_VMWGFX on aarch64 (Michel Dänzer) [1996993]
-- redhat: set USE_DIST_IN_SOURCE=1 for 9.0-beta (Jan Stancek)
-- redhat: add option to use DIST tag in sources (Jan Stancek)
-- CI: Enable notification messages for RHEL9 (Veronika Kabatova)
-- CI: Enable private pipelines for RT branches (Veronika Kabatova)
-- CI: Remove ARK leftovers (Veronika Kabatova)
-- redhat: add *-matched meta packages to rpminspect emptyrpm config (Herton R. Krzesinski)
-- gfs2: Don't call dlm after protocol is unmounted (Bob Peterson) [1988451]
-- gfs2: don't stop reads while withdraw in progress (Bob Peterson) [1988451]
-- gfs2: Mark journal inodes as "don't cache" (Bob Peterson) [1988451]
-- cgroup/cpuset: Avoid memory migration when nodemasks match (Waiman Long) [1980430]
-- cgroup/cpuset: Enable memory migration for cpuset v2 (Waiman Long) [1980430]
-- iscsi_ibft: Fix isa_bus_to_virt not working under ARM (Maurizio Lombardi) [1963801]
-- x86/setup: Explicitly include acpi.h (Maurizio Lombardi) [1963801]
-- iscsi_ibft: fix warning in reserve_ibft_region() (Maurizio Lombardi) [1963801]
-- iscsi_ibft: fix crash due to KASLR physical memory remapping (Maurizio Lombardi) [1963801]
-
-* Thu Sep 16 2021 Herton R. Krzesinski <herton@redhat.com> [5.14-3]
+* Mon Sep 20 2021 Juri Lelli <juri.lelli@redhat.com> [5.14-3.rt21.3]
+- redhat: Fix lasttag for kernel-rt (Juri Lelli)
 - misc/pvpanic-pci: Allow automatic loading (Eric Auger) [1977192]
 - md/raid10: Remove unnecessary rcu_dereference in raid10_handle_discard (Nigel Croxon) [1965294]
 - rcu: Avoid unneeded function call in rcu_read_unlock() (Waiman Long) [1998549]
@@ -5256,10 +6207,564 @@ fi
 - CI: use 9.0-beta-rt branch for -rt pipeline (Jan Stancek)
 - crypto: ccp - Add support for new CCP/PSP device ID (Vladis Dronov) [1987099]
 - crypto: ccp - shutdown SEV firmware on kexec (Vladis Dronov) [1987099]
+- v5.14.2-rt21 (Clark Williams) [2002474]
+- lockdep: Let lock_is_held_type() detect recursive read as read (Clark Williams) [2002474]
+- drm/i915/gt: Use spin_lock_irq() instead of local_irq_disable() + spin_lock() (Clark Williams) [2002474]
+- drm/i915/gt: Queue and wait for the irq_work item. (Clark Williams) [2002474]
+- irq_work: Also rcuwait for !IRQ_WORK_HARD_IRQ on PREEMPT_RT (Clark Williams) [2002474]
+- irq_work: Allow irq_work_sync() to sleep if irq_work() no IRQ support. (Clark Williams) [2002474]
+- virt: acrn: Remove unsued acrn_irqfds_mutex. (Clark Williams) [2002474]
+- smack: Guard smack_ipv6_lock definition within a SMACK_IPV6_PORT_LABELING block (Clark Williams) [2002474]
+- ASoC: mediatek: mt8195: Remove unsued irqs_lock. (Clark Williams) [2002474]
+- mm: Update Vlastimil Babka's SLUB series (Clark Williams) [2002474]
+- locking: Remove rt_rwlock_is_contended() (Clark Williams) [2002474]
+- locking/rtmutex: Fix ww_mutex deadlock check (Clark Williams) [2002474]
+- sched: Make the idle timer expire always in hardirq context. (Clark Williams) [2002474]
+- futex: Avoid redundant task lookup (Clark Williams) [2002474]
+- futex: Clarify comment for requeue_pi_wake_futex() (Clark Williams) [2002474]
+- futex: Prevent inconsistent state and exit race (Clark Williams) [2002474]
+- futex: Return error code instead of assigning it without effect (Clark Williams) [2002474]
+- lockdep: Let lock_is_held_type() detect recursive read as read (Clark Williams) [2002474]
+- kcov: Replace local_irq_save() with a local_lock_t. (Clark Williams) [2002474]
+- kcov: Avoid enable+disable interrupts if !in_task(). (Clark Williams) [2002474]
+- kcov: Allocate per-CPU memory on the relevant node. (Clark Williams) [2002474]
+- Documentation/kcov: Define `ip' in the example. (Clark Williams) [2002474]
+- Documentation/kcov: Include types.h in the example. (Clark Williams) [2002474]
+- sched: Prevent balance_push() on remote runqueues (Clark Williams) [2002474]
 
-* Tue Sep 14 2021 Jan Stancek <jstancek@redhat.com> [5.14-1.1.1]
-- md/raid10: Remove unnecessary rcu_dereference in raid10_handle_discard (Nigel Croxon) [1965294]
-- rcu: Avoid unneeded function call in rcu_read_unlock() (Waiman Long) [1998549]
+* Tue Sep 14 2021 Juri Lelli <juri.lelli@redhat.com> [5.14-2.rt15.2]
+- redhat: Update RTBZ for 9.0 GA (Juri Lelli)
+- redhat: Add machinery for official RT builds (Juri Lelli)
+- redhat: update branches/targets after 9 Beta fork (Herton R. Krzesinski)
+- hv_utils: Set the maximum packet size for VSS driver to the length of the receive buffer (Vitaly Kuznetsov) [1996628]
+- Enable bridge jobs for scratch pipelines (Michael Hofmann)
+- redhat: Fix legacy terminology (Juri Lelli)
+- redhat: Use kernel changelog as starting base for kernel-rt (Juri Lelli)
+- redhat: Change gating configuration for RT kernel (Juri Lelli)
+- config: disable KASAN for kernel-rt-debug kernels (Luis Claudio R. Goncalves) [1977862]
+- redhat: Add realtime-setup dependecy for kernel-rt metapackage (Juri Lelli) [1937013]
+- spec: Generate separate kernel-rt-kvm packages (Juri Lelli)
+- Add RT config options (Juri Lelli)
+- specfile: Add with_realtime (Juri Lelli)
+- RTize build scripts (Juri Lelli)
+- Add localversion for -RT release (Thomas Gleixner)
+- POWERPC: Allow to enable RT (Sebastian Andrzej Siewior)
+- powerpc/stackprotector: work around stack-guard init from atomic (Sebastian Andrzej Siewior)
+- powerpc/kvm: Disable in-kernel MPIC emulation for PREEMPT_RT (Bogdan Purcareata)
+- powerpc/pseries/iommu: Use a locallock instead local_irq_save() (Sebastian Andrzej Siewior)
+- powerpc: traps: Use PREEMPT_RT (Sebastian Andrzej Siewior)
+- ARM64: Allow to enable RT (Sebastian Andrzej Siewior)
+- ARM: Allow to enable RT (Sebastian Andrzej Siewior)
+- arm64/sve: Make kernel FPU protection RT friendly (Sebastian Andrzej Siewior)
+- arm64/sve: Delay freeing memory in fpsimd_flush_thread() (Sebastian Andrzej Siewior)
+- KVM: arm/arm64: downgrade preempt_disable()d region to migrate_disable() (Josh Cartwright)
+- ARM: enable irq in translation/section permission fault handlers (Yadi.hu)
+- arch/arm64: Add lazy preempt support (Anders Roxell)
+- powerpc: Add support for lazy preemption (Thomas Gleixner)
+- arm: Add support for lazy preemption (Thomas Gleixner)
+- entry: Fix the preempt lazy fallout (Thomas Gleixner)
+- x86: Support for lazy preemption (Thomas Gleixner)
+- x86/entry: Use should_resched() in idtentry_exit_cond_resched() (Sebastian Andrzej Siewior)
+- sched: Add support for lazy preemption (Thomas Gleixner)
+- x86: Enable RT also on 32bit (Sebastian Andrzej Siewior)
+- x86: Allow to enable RT (Sebastian Andrzej Siewior)
+- x86: kvm Require const tsc for RT (Thomas Gleixner)
+- signal/x86: Delay calling signals in atomic (Oleg Nesterov)
+- sysfs: Add /sys/kernel/realtime entry (Clark Williams)
+- tpm_tis: fix stall after iowrite*()s (Haris Okanovic)
+- tty/serial/pl011: Make the locking work on RT (Thomas Gleixner)
+- tty/serial/omap: Make the locking RT aware (Thomas Gleixner)
+- drm/i915/gt: Only disable interrupts for the timeline lock on !force-threaded (Sebastian Andrzej Siewior)
+- drm/i915: skip DRM_I915_LOW_LEVEL_TRACEPOINTS with NOTRACE (Sebastian Andrzej Siewior)
+- drm/i915: disable tracing on -RT (Sebastian Andrzej Siewior)
+- drm/i915: Don't disable interrupts on PREEMPT_RT during atomic updates (Mike Galbraith)
+- drm,radeon,i915: Use preempt_disable/enable_rt() where recommended (Mike Galbraith)
+- random: Make it work on rt (Thomas Gleixner)
+- x86: stackprotector: Avoid random pool on rt (Thomas Gleixner)
+- panic: skip get_random_bytes for RT_FULL in init_oops_id (Thomas Gleixner)
+- crypto: testmgr - Only disable migration in crypto_disable_simd_for_test() (Sebastian Andrzej Siewior)
+- crypto: cryptd - add a lock instead preempt_disable/local_bh_disable (Sebastian Andrzej Siewior)
+- crypto: limit more FPU-enabled sections (Sebastian Andrzej Siewior)
+- scsi/fcoe: Make RT aware. (Thomas Gleixner)
+- md: raid5: Make raid5_percpu handling RT aware (Thomas Gleixner)
+- drivers/block/zram: Replace bit spinlocks with rtmutex for -rt (Mike Galbraith)
+- block/mq: do not invoke preempt_disable() (Sebastian Andrzej Siewior)
+- net: Remove preemption disabling in netif_rx() (Priyanka Jain)
+- net: dev: always take qdisc's busylock in __dev_xmit_skb() (Sebastian Andrzej Siewior)
+- net: Dequeue in dev_cpu_dead() without the lock (Sebastian Andrzej Siewior)
+- net: Use skbufhead with raw lock (Thomas Gleixner)
+- sunrpc: Make svc_xprt_do_enqueue() use get_cpu_light() (Mike Galbraith)
+- net/core: use local_bh_disable() in netif_rx_ni() (Sebastian Andrzej Siewior)
+- net: Properly annotate the try-lock for the seqlock (Sebastian Andrzej Siewior)
+- net/Qdisc: use a seqlock instead seqcount (Sebastian Andrzej Siewior)
+- rcutorture: Avoid problematic critical section nesting on PREEMPT_RT (From: Scott Wood)
+- rcu: Delay RCU-selftests (Sebastian Andrzej Siewior)
+- fs: namespace: Use cpu_chill() in trylock loops (Thomas Gleixner)
+- rt: Introduce cpu_chill() (Thomas Gleixner)
+- fs/dcache: disable preemption on i_dir_seq's write side (Sebastian Andrzej Siewior)
+- fs/dcache: use swait_queue instead of waitqueue (Sebastian Andrzej Siewior)
+- ptrace: fix ptrace vs tasklist_lock race (Sebastian Andrzej Siewior)
+- signal: Revert ptrace preempt magic (Thomas Gleixner)
+- mm/memcontrol: Disable on PREEMPT_RT (Thomas Gleixner)
+- mm/scatterlist: Do not disable irqs on RT (Thomas Gleixner)
+- mm/vmalloc: Another preempt disable region which sucks (Thomas Gleixner)
+- mm/zsmalloc: copy with get_cpu_var() and locking (Mike Galbraith)
+- u64_stats: Disable preemption on 32bit-UP/SMP with RT during updates (Sebastian Andrzej Siewior)
+- mm/vmstat: Protect per cpu variables with preempt disable on RT (Ingo Molnar)
+- mm: page_alloc: Use migrate_disable() in drain_local_pages_wq() (Sebastian Andrzej Siewior)
+- irqwork: push most work into softirq context (Sebastian Andrzej Siewior)
+- softirq: Disable softirq stacks for RT (Thomas Gleixner)
+- softirq: Check preemption after reenabling interrupts (Thomas Gleixner)
+- cpuset: Convert callback_lock to raw_spinlock_t (Mike Galbraith)
+- sched: Disable TTWU_QUEUE on RT (Thomas Gleixner)
+- sched: Do not account rcu_preempt_depth on RT in might_sleep() (Thomas Gleixner)
+- kernel/sched: move stack + kprobe clean up to __put_task_struct() (Sebastian Andrzej Siewior)
+- sched: Move mmdrop to RCU on RT (Thomas Gleixner)
+- sched: Limit the number of task migrations per batch (Thomas Gleixner)
+- kernel/sched: add {put|get}_cpu_light() (Sebastian Andrzej Siewior)
+- preempt: Provide preempt_*_(no)rt variants (Thomas Gleixner)
+- locking: Allow to include asm/spinlock_types.h from linux/spinlock_types_raw.h (Sebastian Andrzej Siewior)
+- lockdep/selftests: Adapt ww-tests for PREEMPT_RT (Sebastian Andrzej Siewior)
+- lockdep/selftests: Skip the softirq related tests on PREEMPT_RT (Sebastian Andrzej Siewior)
+- lockdep/selftests: Unbalanced migrate_disable() & rcu_read_lock() (Sebastian Andrzej Siewior)
+- lockdep/selftests: Add rtmutex to the last column (Sebastian Andrzej Siewior)
+- lockdep: Make it RT aware (Thomas Gleixner)
+- rtmutex: Add rt_mutex_lock_nest_lock() and rt_mutex_lock_killable(). (Sebastian Andrzej Siewior)
+- rtmutex: Add a special case for ww-mutex handling. (Sebastian Andrzej Siewior)
+- sched: Trigger warning if ->migration_disabled counter underflows. (Sebastian Andrzej Siewior)
+- lockdep/selftests: Avoid using local_lock_{acquire|release}(). (Sebastian Andrzej Siewior)
+- locking/rtmutex: Prevent spurious EDEADLK return caused by ww_mutexes (Peter Zijlstra)
+- locking/rtmutex: Return success on deadlock for ww_mutex waiters (Peter Zijlstra)
+- locking/rtmutex: Dequeue waiter on ww_mutex deadlock (Thomas Gleixner)
+- locking/rtmutex: Dont dereference waiter lockless (Thomas Gleixner)
+- locking/ww_mutex: Initialize waiter.ww_ctx properly (Sebastian Andrzej Siewior)
+- locking/local_lock: Add PREEMPT_RT support (Thomas Gleixner)
+- locking/spinlock/rt: Prepare for RT local_lock (Thomas Gleixner)
+- locking/rtmutex: Add adaptive spinwait mechanism (Steven Rostedt)
+- locking/rtmutex: Implement equal priority lock stealing (Gregory Haskins)
+- preempt: Adjust PREEMPT_LOCK_OFFSET for RT (Thomas Gleixner)
+- locking/rtmutex: Prevent lockdep false positive with PI futexes (Thomas Gleixner)
+- futex: Prevent requeue_pi() lock nesting issue on RT (Thomas Gleixner)
+- futex: Simplify handle_early_requeue_pi_wakeup() (Thomas Gleixner)
+- futex: Reorder sanity checks in futex_requeue() (Thomas Gleixner)
+- futex: Clarify comment in futex_requeue() (Thomas Gleixner)
+- futex: Restructure futex_requeue() (Thomas Gleixner)
+- futex: Correct the number of requeued waiters for PI (Thomas Gleixner)
+- futex: Remove bogus condition for requeue PI (Thomas Gleixner)
+- futex: Clarify futex_requeue() PI handling (Thomas Gleixner)
+- futex: Clean up stale comments (Thomas Gleixner)
+- futex: Validate waiter correctly in futex_proxy_trylock_atomic() (Thomas Gleixner)
+- lib/test_lockup: Adapt to changed variables (Sebastian Andrzej Siewior)
+- locking/rtmutex: Add mutex variant for RT (Thomas Gleixner)
+- locking/ww_mutex: Implement rtmutex based ww_mutex API functions (Peter Zijlstra)
+- locking/rtmutex: Extend the rtmutex core to support ww_mutex (Peter Zijlstra)
+- locking/ww_mutex: Add rt_mutex based lock type and accessors (Peter Zijlstra)
+- locking/ww_mutex: Add RT priority to W/W order (Peter Zijlstra)
+- locking/ww_mutex: Implement rt_mutex accessors (Peter Zijlstra)
+- locking/ww_mutex: Abstract out internal lock accesses (Thomas Gleixner)
+- locking/ww_mutex: Abstract out mutex types (Peter Zijlstra)
+- locking/ww_mutex: Abstract out mutex accessors (Peter Zijlstra)
+- locking/ww_mutex: Abstract out waiter enqueueing (Peter Zijlstra)
+- locking/ww_mutex: Abstract out the waiter iteration (Peter Zijlstra)
+- locking/ww_mutex: Remove the __sched annotation from ww_mutex APIs (Peter Zijlstra)
+- locking/ww_mutex: Split out the W/W implementation logic into kernel/locking/ww_mutex.h (Peter Zijlstra (Intel))
+- locking/ww_mutex: Split up ww_mutex_unlock() (Peter Zijlstra (Intel))
+- locking/ww_mutex: Gather mutex_waiter initialization (Peter Zijlstra)
+- locking/ww_mutex: Simplify lockdep annotations (Peter Zijlstra)
+- locking/mutex: Make mutex::wait_lock raw (Thomas Gleixner)
+- locking/ww_mutex: Move the ww_mutex definitions from <linux/mutex.h> into <linux/ww_mutex.h> (Thomas Gleixner)
+- locking/mutex: Move the 'struct mutex_waiter' definition from <linux/mutex.h> to the internal header (Thomas Gleixner)
+- locking/mutex: Consolidate core headers, remove kernel/locking/mutex-debug.h (Thomas Gleixner)
+- locking/rtmutex: Squash !RT tasks to DEFAULT_PRIO (Peter Zijlstra)
+- locking/rwlock: Provide RT variant (Thomas Gleixner)
+- locking/spinlock: Provide RT variant (Thomas Gleixner)
+- locking/rtmutex: Provide the spin/rwlock core lock function (Thomas Gleixner)
+- locking/spinlock: Provide RT variant header: <linux/spinlock_rt.h> (Thomas Gleixner)
+- locking/spinlock: Provide RT specific spinlock_t (Thomas Gleixner)
+- locking/rtmutex: Reduce <linux/rtmutex.h> header dependencies, only include <linux/rbtree_types.h> (Sebastian Andrzej Siewior)
+- rbtree: Split out the rbtree type definitions into <linux/rbtree_types.h> (Sebastian Andrzej Siewior)
+- locking/lockdep: Reduce header dependencies in <linux/debug_locks.h> (Sebastian Andrzej Siewior)
+- locking/rtmutex: Prevent future include recursion hell (Sebastian Andrzej Siewior)
+- locking/spinlock: Split the lock types header, and move the raw types into <linux/spinlock_types_raw.h> (Thomas Gleixner)
+- locking/rtmutex: Guard regular sleeping locks specific functions (Thomas Gleixner)
+- locking/rtmutex: Prepare RT rt_mutex_wake_q for RT locks (Thomas Gleixner)
+- locking/rtmutex: Use rt_mutex_wake_q_head (Thomas Gleixner)
+- locking/rtmutex: Provide rt_wake_q_head and helpers (Thomas Gleixner)
+- locking/rtmutex: Add wake_state to rt_mutex_waiter (Thomas Gleixner)
+- locking/rwsem: Add rtmutex based R/W semaphore implementation (Thomas Gleixner)
+- locking/rt: Add base code for RT rw_semaphore and rwlock (Thomas Gleixner)
+- locking/rtmutex: Provide rt_mutex_base_is_locked() (Thomas Gleixner)
+- locking/rtmutex: Provide rt_mutex_slowlock_locked() (Thomas Gleixner)
+- locking/rtmutex: Split out the inner parts of 'struct rtmutex' (Peter Zijlstra)
+- locking/rtmutex: Split API from implementation (Thomas Gleixner)
+- locking/rtmutex: Switch to from cmpxchg_*() to try_cmpxchg_*() (Thomas Gleixner)
+- locking/rtmutex: Convert macros to inlines (Sebastian Andrzej Siewior)
+- locking/rtmutex: Remove rt_mutex_is_locked() (Peter Zijlstra)
+- media/atomisp: Use lockdep instead of *mutex_is_locked() (Peter Zijlstra)
+- sched/wake_q: Provide WAKE_Q_HEAD_INITIALIZER() (Thomas Gleixner)
+- sched/core: Provide a scheduling point for RT locks (Thomas Gleixner)
+- sched/core: Rework the __schedule() preempt argument (Thomas Gleixner)
+- sched/wakeup: Prepare for RT sleeping spin/rwlocks (Thomas Gleixner)
+- sched/wakeup: Reorganize the current::__state helpers (Thomas Gleixner)
+- sched/wakeup: Introduce the TASK_RTLOCK_WAIT state bit (Thomas Gleixner)
+- sched/wakeup: Split out the wakeup ->__state check (Thomas Gleixner)
+- locking/rtmutex: Set proper wait context for lockdep (Thomas Gleixner)
+- locking/local_lock: Add missing owner initialization (Thomas Gleixner)
+- debugobjects: Make RT aware (Thomas Gleixner)
+- trace: Add migrate-disabled counter to tracing output (Thomas Gleixner)
+- pid.h: include atomic.h (Grygorii Strashko)
+- wait.h: include atomic.h (Sebastian Andrzej Siewior)
+- efi: Allow efi=runtime (Sebastian Andrzej Siewior)
+- efi: Disable runtime services on RT (Sebastian Andrzej Siewior)
+- net/core: disable NET_RX_BUSY_POLL on RT (Sebastian Andrzej Siewior)
+- sched: Disable CONFIG_RT_GROUP_SCHED on RT (Thomas Gleixner)
+- mm: Allow only SLUB on RT (Ingo Molnar)
+- kconfig: Disable config options which are not RT compatible (Thomas Gleixner)
+- leds: trigger: disable CPU trigger on -RT (Sebastian Andrzej Siewior)
+- jump-label: disable if stop_machine() is used (Thomas Gleixner)
+- genirq: Disable irqpoll on -rt (Ingo Molnar)
+- io-wq: Don't mix raw_spinlock_irq() & spin_lock_irq(). (Sebastian Andrzej Siewior)
+- io-wq: remove GFP_ATOMIC allocation off schedule out path (Jens Axboe)
+- genirq: update irq_set_irqchip_state documentation (Josh Cartwright)
+- smp: Wake ksoftirqd on PREEMPT_RT instead do_softirq(). (Sebastian Andrzej Siewior)
+- samples/kfifo: Rename read_lock/write_lock (Sebastian Andrzej Siewior)
+- tcp: Remove superfluous BH-disable around listening_hash (Sebastian Andrzej Siewior)
+- net: Move lockdep where it belongs (Thomas Gleixner)
+- shmem: Use raw_spinlock_t for ->stat_lock (Sebastian Andrzej Siewior)
+- mm: workingset: replace IRQ-off check with a lockdep assert. (Sebastian Andrzej Siewior)
+- cgroup: use irqsave in cgroup_rstat_flush_locked() (Sebastian Andrzej Siewior)
+- genirq: Move prio assignment into the newly created thread (Thomas Gleixner)
+- kthread: Move prio/affinite change into the newly created thread (Sebastian Andrzej Siewior)
+- sched: Prevent balance_push() on remote runqueues (Thomas Gleixner)
+- sched: Switch wait_task_inactive to HRTIMER_MODE_REL_HARD (Sebastian Andrzej Siewior)
+- highmem: Don't disable preemption on RT in kmap_atomic() (Sebastian Andrzej Siewior)
+- mm, slub: convert kmem_cpu_slab protection to local_lock (Vlastimil Babka)
+- mm, slub: use migrate_disable() on PREEMPT_RT (Vlastimil Babka)
+- mm, slub: protect put_cpu_partial() with disabled irqs instead of cmpxchg (Vlastimil Babka)
+- mm, slub: make slab_lock() disable irqs with PREEMPT_RT (Vlastimil Babka)
+- mm, slub: optionally save/restore irqs in slab_[un]lock()/ (Vlastimil Babka)
+- mm: slub: Make object_map_lock a raw_spinlock_t (Sebastian Andrzej Siewior)
+- mm: slub: Move flush_cpu_slab() invocations __free_slab() invocations out of IRQ context (Sebastian Andrzej Siewior)
+- mm, slab: make flush_slab() possible to call with irqs enabled (Vlastimil Babka)
+- mm, slub: don't disable irqs in slub_cpu_dead() (Vlastimil Babka)
+- mm, slub: only disable irq with spin_lock in __unfreeze_partials() (Vlastimil Babka)
+- mm, slub: separate detaching of partial list in unfreeze_partials() from unfreezing (Vlastimil Babka)
+- mm, slub: detach whole partial list at once in unfreeze_partials() (Vlastimil Babka)
+- mm, slub: discard slabs in unfreeze_partials() without irqs disabled (Vlastimil Babka)
+- mm, slub: move irq control into unfreeze_partials() (Vlastimil Babka)
+- mm, slub: call deactivate_slab() without disabling irqs (Vlastimil Babka)
+- mm, slub: make locking in deactivate_slab() irq-safe (Vlastimil Babka)
+- mm, slub: move reset of c->page and freelist out of deactivate_slab() (Vlastimil Babka)
+- mm, slub: stop disabling irqs around get_partial() (Vlastimil Babka)
+- mm, slub: check new pages with restored irqs (Vlastimil Babka)
+- mm, slub: validate slab from partial list or page allocator before making it cpu slab (Vlastimil Babka)
+- mm, slub: restore irqs around calling new_slab() (Vlastimil Babka)
+- mm, slub: move disabling irqs closer to get_partial() in ___slab_alloc() (Vlastimil Babka)
+- mm, slub: do initial checks in ___slab_alloc() with irqs enabled (Vlastimil Babka)
+- mm, slub: move disabling/enabling irqs to ___slab_alloc() (Vlastimil Babka)
+- mm, slub: simplify kmem_cache_cpu and tid setup (Vlastimil Babka)
+- mm, slub: restructure new page checks in ___slab_alloc() (Vlastimil Babka)
+- mm, slub: return slab page from get_partial() and set c->page afterwards (Vlastimil Babka)
+- mm, slub: dissolve new_slab_objects() into ___slab_alloc() (Vlastimil Babka)
+- mm, slub: extract get_partial() from new_slab_objects() (Vlastimil Babka)
+- mm, slub: unify cmpxchg_double_slab() and __cmpxchg_double_slab() (Vlastimil Babka)
+- mm, slub: remove redundant unfreeze_partials() from put_cpu_partial() (Vlastimil Babka)
+- mm, slub: don't disable irq for debug_check_no_locks_freed() (Vlastimil Babka)
+- mm, slub: allocate private object map for validate_slab_cache() (Vlastimil Babka)
+- mm, slub: allocate private object map for debugfs listings (Vlastimil Babka)
+- mm, slub: don't call flush_all() from slab_debug_trace_open() (Vlastimil Babka)
+- printk: Enhance the condition check of msleep in pr_flush() (Chao Qin)
+- printk: add pr_flush() (John Ogness)
+- printk: add console handover (John Ogness)
+- printk: remove deferred printing (John Ogness)
+- printk: move console printing to kthreads (John Ogness)
+- printk: introduce kernel sync mode (John Ogness)
+- printk: use seqcount_latch for console_seq (John Ogness)
+- printk: call boot_delay_msec() in printk_delay() (John Ogness)
+- printk: relocate printk_delay() (John Ogness)
+- serial: 8250: implement write_atomic (John Ogness)
+- kdb: only use atomic consoles for output mirroring (John Ogness)
+- console: add write_atomic interface (John Ogness)
+- printk: rename printk cpulock API and always disable interrupts (John Ogness)
+- printk: syslog: close window between wait and read (John Ogness)
+- printk: convert @syslog_lock to mutex (John Ogness)
+- printk: remove NMI tracking (John Ogness)
+- printk: remove safe buffers (John Ogness)
+- printk: track/limit recursion (John Ogness)
+- lib/nmi_backtrace: explicitly serialize banner and regs (John Ogness)
+- printk/console: Check consistent sequence number when handling race in console_unlock() (Petr Mladek)
+- arm64: mm: Make arch_faults_on_old_pte() check for migratability (Valentin Schneider)
+- rcu/nocb: Protect NOCB state via local_lock() under PREEMPT_RT (Valentin Schneider)
+- sched: Introduce migratable() (Valentin Schneider)
+- eventfd: Make signal recursion protection a task bit (Thomas Gleixner)
+- notifier: Remove atomic_notifier_call_chain_robust() (Valentin Schneider)
+- cpu_pm: Make notifier chain use a raw_spinlock_t (Valentin Schneider)
+
+* Tue Sep 14 2021 Juri Lelli <juri.lelli@redhat.com> [5.14-2.rt15.1]
+- kernel-rt-5.14.0-1.rt15.1.el9 rebase
+- redhat: Update RTBZ for 9.0 GA (Juri Lelli)
+- redhat: Add machinery for official RT builds (Juri Lelli)
+- redhat: Fix legacy terminology (Juri Lelli)
+- redhat: Use kernel changelog as starting base for kernel-rt (Juri Lelli)
+- redhat: Change gating configuration for RT kernel (Juri Lelli)
+- config: disable KASAN for kernel-rt-debug kernels (Luis Claudio R. Goncalves) [1977862]
+- redhat: Add realtime-setup dependecy for kernel-rt metapackage (Juri Lelli) [1937013]
+- spec: Generate separate kernel-rt-kvm packages (Juri Lelli)
+- Add RT config options (Juri Lelli)
+- specfile: Add with_realtime (Juri Lelli)
+- RTize build scripts (Juri Lelli)
+- Add localversion for -RT release (Thomas Gleixner)
+- POWERPC: Allow to enable RT (Sebastian Andrzej Siewior)
+- powerpc/stackprotector: work around stack-guard init from atomic (Sebastian Andrzej Siewior)
+- powerpc/kvm: Disable in-kernel MPIC emulation for PREEMPT_RT (Bogdan Purcareata)
+- powerpc/pseries/iommu: Use a locallock instead local_irq_save() (Sebastian Andrzej Siewior)
+- powerpc: traps: Use PREEMPT_RT (Sebastian Andrzej Siewior)
+- ARM64: Allow to enable RT (Sebastian Andrzej Siewior)
+- ARM: Allow to enable RT (Sebastian Andrzej Siewior)
+- arm64/sve: Make kernel FPU protection RT friendly (Sebastian Andrzej Siewior)
+- arm64/sve: Delay freeing memory in fpsimd_flush_thread() (Sebastian Andrzej Siewior)
+- KVM: arm/arm64: downgrade preempt_disable()d region to migrate_disable() (Josh Cartwright)
+- ARM: enable irq in translation/section permission fault handlers (Yadi.hu)
+- arch/arm64: Add lazy preempt support (Anders Roxell)
+- powerpc: Add support for lazy preemption (Thomas Gleixner)
+- arm: Add support for lazy preemption (Thomas Gleixner)
+- entry: Fix the preempt lazy fallout (Thomas Gleixner)
+- x86: Support for lazy preemption (Thomas Gleixner)
+- x86/entry: Use should_resched() in idtentry_exit_cond_resched() (Sebastian Andrzej Siewior)
+- sched: Add support for lazy preemption (Thomas Gleixner)
+- x86: Enable RT also on 32bit (Sebastian Andrzej Siewior)
+- x86: Allow to enable RT (Sebastian Andrzej Siewior)
+- x86: kvm Require const tsc for RT (Thomas Gleixner)
+- signal/x86: Delay calling signals in atomic (Oleg Nesterov)
+- sysfs: Add /sys/kernel/realtime entry (Clark Williams)
+- tpm_tis: fix stall after iowrite*()s (Haris Okanovic)
+- tty/serial/pl011: Make the locking work on RT (Thomas Gleixner)
+- tty/serial/omap: Make the locking RT aware (Thomas Gleixner)
+- drm/i915/gt: Only disable interrupts for the timeline lock on !force-threaded (Sebastian Andrzej Siewior)
+- drm/i915: skip DRM_I915_LOW_LEVEL_TRACEPOINTS with NOTRACE (Sebastian Andrzej Siewior)
+- drm/i915: disable tracing on -RT (Sebastian Andrzej Siewior)
+- drm/i915: Don't disable interrupts on PREEMPT_RT during atomic updates (Mike Galbraith)
+- drm,radeon,i915: Use preempt_disable/enable_rt() where recommended (Mike Galbraith)
+- random: Make it work on rt (Thomas Gleixner)
+- x86: stackprotector: Avoid random pool on rt (Thomas Gleixner)
+- panic: skip get_random_bytes for RT_FULL in init_oops_id (Thomas Gleixner)
+- crypto: testmgr - Only disable migration in crypto_disable_simd_for_test() (Sebastian Andrzej Siewior)
+- crypto: cryptd - add a lock instead preempt_disable/local_bh_disable (Sebastian Andrzej Siewior)
+- crypto: limit more FPU-enabled sections (Sebastian Andrzej Siewior)
+- scsi/fcoe: Make RT aware. (Thomas Gleixner)
+- md: raid5: Make raid5_percpu handling RT aware (Thomas Gleixner)
+- drivers/block/zram: Replace bit spinlocks with rtmutex for -rt (Mike Galbraith)
+- block/mq: do not invoke preempt_disable() (Sebastian Andrzej Siewior)
+- net: Remove preemption disabling in netif_rx() (Priyanka Jain)
+- net: dev: always take qdisc's busylock in __dev_xmit_skb() (Sebastian Andrzej Siewior)
+- net: Dequeue in dev_cpu_dead() without the lock (Sebastian Andrzej Siewior)
+- net: Use skbufhead with raw lock (Thomas Gleixner)
+- sunrpc: Make svc_xprt_do_enqueue() use get_cpu_light() (Mike Galbraith)
+- net/core: use local_bh_disable() in netif_rx_ni() (Sebastian Andrzej Siewior)
+- net: Properly annotate the try-lock for the seqlock (Sebastian Andrzej Siewior)
+- net/Qdisc: use a seqlock instead seqcount (Sebastian Andrzej Siewior)
+- rcutorture: Avoid problematic critical section nesting on PREEMPT_RT (From: Scott Wood)
+- rcu: Delay RCU-selftests (Sebastian Andrzej Siewior)
+- fs: namespace: Use cpu_chill() in trylock loops (Thomas Gleixner)
+- rt: Introduce cpu_chill() (Thomas Gleixner)
+- fs/dcache: disable preemption on i_dir_seq's write side (Sebastian Andrzej Siewior)
+- fs/dcache: use swait_queue instead of waitqueue (Sebastian Andrzej Siewior)
+- ptrace: fix ptrace vs tasklist_lock race (Sebastian Andrzej Siewior)
+- signal: Revert ptrace preempt magic (Thomas Gleixner)
+- mm/memcontrol: Disable on PREEMPT_RT (Thomas Gleixner)
+- mm/scatterlist: Do not disable irqs on RT (Thomas Gleixner)
+- mm/vmalloc: Another preempt disable region which sucks (Thomas Gleixner)
+- mm/zsmalloc: copy with get_cpu_var() and locking (Mike Galbraith)
+- u64_stats: Disable preemption on 32bit-UP/SMP with RT during updates (Sebastian Andrzej Siewior)
+- mm/vmstat: Protect per cpu variables with preempt disable on RT (Ingo Molnar)
+- mm: page_alloc: Use migrate_disable() in drain_local_pages_wq() (Sebastian Andrzej Siewior)
+- irqwork: push most work into softirq context (Sebastian Andrzej Siewior)
+- softirq: Disable softirq stacks for RT (Thomas Gleixner)
+- softirq: Check preemption after reenabling interrupts (Thomas Gleixner)
+- cpuset: Convert callback_lock to raw_spinlock_t (Mike Galbraith)
+- sched: Disable TTWU_QUEUE on RT (Thomas Gleixner)
+- sched: Do not account rcu_preempt_depth on RT in might_sleep() (Thomas Gleixner)
+- kernel/sched: move stack + kprobe clean up to __put_task_struct() (Sebastian Andrzej Siewior)
+- sched: Move mmdrop to RCU on RT (Thomas Gleixner)
+- sched: Limit the number of task migrations per batch (Thomas Gleixner)
+- kernel/sched: add {put|get}_cpu_light() (Sebastian Andrzej Siewior)
+- preempt: Provide preempt_*_(no)rt variants (Thomas Gleixner)
+- locking: Allow to include asm/spinlock_types.h from linux/spinlock_types_raw.h (Sebastian Andrzej Siewior)
+- lockdep/selftests: Adapt ww-tests for PREEMPT_RT (Sebastian Andrzej Siewior)
+- lockdep/selftests: Skip the softirq related tests on PREEMPT_RT (Sebastian Andrzej Siewior)
+- lockdep/selftests: Unbalanced migrate_disable() & rcu_read_lock() (Sebastian Andrzej Siewior)
+- lockdep/selftests: Add rtmutex to the last column (Sebastian Andrzej Siewior)
+- lockdep: Make it RT aware (Thomas Gleixner)
+- rtmutex: Add rt_mutex_lock_nest_lock() and rt_mutex_lock_killable(). (Sebastian Andrzej Siewior)
+- rtmutex: Add a special case for ww-mutex handling. (Sebastian Andrzej Siewior)
+- sched: Trigger warning if ->migration_disabled counter underflows. (Sebastian Andrzej Siewior)
+- lockdep/selftests: Avoid using local_lock_{acquire|release}(). (Sebastian Andrzej Siewior)
+- locking/rtmutex: Prevent spurious EDEADLK return caused by ww_mutexes (Peter Zijlstra)
+- locking/rtmutex: Return success on deadlock for ww_mutex waiters (Peter Zijlstra)
+- locking/rtmutex: Dequeue waiter on ww_mutex deadlock (Thomas Gleixner)
+- locking/rtmutex: Dont dereference waiter lockless (Thomas Gleixner)
+- locking/ww_mutex: Initialize waiter.ww_ctx properly (Sebastian Andrzej Siewior)
+- locking/local_lock: Add PREEMPT_RT support (Thomas Gleixner)
+- locking/spinlock/rt: Prepare for RT local_lock (Thomas Gleixner)
+- locking/rtmutex: Add adaptive spinwait mechanism (Steven Rostedt)
+- locking/rtmutex: Implement equal priority lock stealing (Gregory Haskins)
+- preempt: Adjust PREEMPT_LOCK_OFFSET for RT (Thomas Gleixner)
+- locking/rtmutex: Prevent lockdep false positive with PI futexes (Thomas Gleixner)
+- futex: Prevent requeue_pi() lock nesting issue on RT (Thomas Gleixner)
+- futex: Simplify handle_early_requeue_pi_wakeup() (Thomas Gleixner)
+- futex: Reorder sanity checks in futex_requeue() (Thomas Gleixner)
+- futex: Clarify comment in futex_requeue() (Thomas Gleixner)
+- futex: Restructure futex_requeue() (Thomas Gleixner)
+- futex: Correct the number of requeued waiters for PI (Thomas Gleixner)
+- futex: Remove bogus condition for requeue PI (Thomas Gleixner)
+- futex: Clarify futex_requeue() PI handling (Thomas Gleixner)
+- futex: Clean up stale comments (Thomas Gleixner)
+- futex: Validate waiter correctly in futex_proxy_trylock_atomic() (Thomas Gleixner)
+- lib/test_lockup: Adapt to changed variables (Sebastian Andrzej Siewior)
+- locking/rtmutex: Add mutex variant for RT (Thomas Gleixner)
+- locking/ww_mutex: Implement rtmutex based ww_mutex API functions (Peter Zijlstra)
+- locking/rtmutex: Extend the rtmutex core to support ww_mutex (Peter Zijlstra)
+- locking/ww_mutex: Add rt_mutex based lock type and accessors (Peter Zijlstra)
+- locking/ww_mutex: Add RT priority to W/W order (Peter Zijlstra)
+- locking/ww_mutex: Implement rt_mutex accessors (Peter Zijlstra)
+- locking/ww_mutex: Abstract out internal lock accesses (Thomas Gleixner)
+- locking/ww_mutex: Abstract out mutex types (Peter Zijlstra)
+- locking/ww_mutex: Abstract out mutex accessors (Peter Zijlstra)
+- locking/ww_mutex: Abstract out waiter enqueueing (Peter Zijlstra)
+- locking/ww_mutex: Abstract out the waiter iteration (Peter Zijlstra)
+- locking/ww_mutex: Remove the __sched annotation from ww_mutex APIs (Peter Zijlstra)
+- locking/ww_mutex: Split out the W/W implementation logic into kernel/locking/ww_mutex.h (Peter Zijlstra (Intel))
+- locking/ww_mutex: Split up ww_mutex_unlock() (Peter Zijlstra (Intel))
+- locking/ww_mutex: Gather mutex_waiter initialization (Peter Zijlstra)
+- locking/ww_mutex: Simplify lockdep annotations (Peter Zijlstra)
+- locking/mutex: Make mutex::wait_lock raw (Thomas Gleixner)
+- locking/ww_mutex: Move the ww_mutex definitions from <linux/mutex.h> into <linux/ww_mutex.h> (Thomas Gleixner)
+- locking/mutex: Move the 'struct mutex_waiter' definition from <linux/mutex.h> to the internal header (Thomas Gleixner)
+- locking/mutex: Consolidate core headers, remove kernel/locking/mutex-debug.h (Thomas Gleixner)
+- locking/rtmutex: Squash !RT tasks to DEFAULT_PRIO (Peter Zijlstra)
+- locking/rwlock: Provide RT variant (Thomas Gleixner)
+- locking/spinlock: Provide RT variant (Thomas Gleixner)
+- locking/rtmutex: Provide the spin/rwlock core lock function (Thomas Gleixner)
+- locking/spinlock: Provide RT variant header: <linux/spinlock_rt.h> (Thomas Gleixner)
+- locking/spinlock: Provide RT specific spinlock_t (Thomas Gleixner)
+- locking/rtmutex: Reduce <linux/rtmutex.h> header dependencies, only include <linux/rbtree_types.h> (Sebastian Andrzej Siewior)
+- rbtree: Split out the rbtree type definitions into <linux/rbtree_types.h> (Sebastian Andrzej Siewior)
+- locking/lockdep: Reduce header dependencies in <linux/debug_locks.h> (Sebastian Andrzej Siewior)
+- locking/rtmutex: Prevent future include recursion hell (Sebastian Andrzej Siewior)
+- locking/spinlock: Split the lock types header, and move the raw types into <linux/spinlock_types_raw.h> (Thomas Gleixner)
+- locking/rtmutex: Guard regular sleeping locks specific functions (Thomas Gleixner)
+- locking/rtmutex: Prepare RT rt_mutex_wake_q for RT locks (Thomas Gleixner)
+- locking/rtmutex: Use rt_mutex_wake_q_head (Thomas Gleixner)
+- locking/rtmutex: Provide rt_wake_q_head and helpers (Thomas Gleixner)
+- locking/rtmutex: Add wake_state to rt_mutex_waiter (Thomas Gleixner)
+- locking/rwsem: Add rtmutex based R/W semaphore implementation (Thomas Gleixner)
+- locking/rt: Add base code for RT rw_semaphore and rwlock (Thomas Gleixner)
+- locking/rtmutex: Provide rt_mutex_base_is_locked() (Thomas Gleixner)
+- locking/rtmutex: Provide rt_mutex_slowlock_locked() (Thomas Gleixner)
+- locking/rtmutex: Split out the inner parts of 'struct rtmutex' (Peter Zijlstra)
+- locking/rtmutex: Split API from implementation (Thomas Gleixner)
+- locking/rtmutex: Switch to from cmpxchg_*() to try_cmpxchg_*() (Thomas Gleixner)
+- locking/rtmutex: Convert macros to inlines (Sebastian Andrzej Siewior)
+- locking/rtmutex: Remove rt_mutex_is_locked() (Peter Zijlstra)
+- media/atomisp: Use lockdep instead of *mutex_is_locked() (Peter Zijlstra)
+- sched/wake_q: Provide WAKE_Q_HEAD_INITIALIZER() (Thomas Gleixner)
+- sched/core: Provide a scheduling point for RT locks (Thomas Gleixner)
+- sched/core: Rework the __schedule() preempt argument (Thomas Gleixner)
+- sched/wakeup: Prepare for RT sleeping spin/rwlocks (Thomas Gleixner)
+- sched/wakeup: Reorganize the current::__state helpers (Thomas Gleixner)
+- sched/wakeup: Introduce the TASK_RTLOCK_WAIT state bit (Thomas Gleixner)
+- sched/wakeup: Split out the wakeup ->__state check (Thomas Gleixner)
+- locking/rtmutex: Set proper wait context for lockdep (Thomas Gleixner)
+- locking/local_lock: Add missing owner initialization (Thomas Gleixner)
+- debugobjects: Make RT aware (Thomas Gleixner)
+- trace: Add migrate-disabled counter to tracing output (Thomas Gleixner)
+- pid.h: include atomic.h (Grygorii Strashko)
+- wait.h: include atomic.h (Sebastian Andrzej Siewior)
+- efi: Allow efi=runtime (Sebastian Andrzej Siewior)
+- efi: Disable runtime services on RT (Sebastian Andrzej Siewior)
+- net/core: disable NET_RX_BUSY_POLL on RT (Sebastian Andrzej Siewior)
+- sched: Disable CONFIG_RT_GROUP_SCHED on RT (Thomas Gleixner)
+- mm: Allow only SLUB on RT (Ingo Molnar)
+- kconfig: Disable config options which are not RT compatible (Thomas Gleixner)
+- leds: trigger: disable CPU trigger on -RT (Sebastian Andrzej Siewior)
+- jump-label: disable if stop_machine() is used (Thomas Gleixner)
+- genirq: Disable irqpoll on -rt (Ingo Molnar)
+- io-wq: Don't mix raw_spinlock_irq() & spin_lock_irq(). (Sebastian Andrzej Siewior)
+- io-wq: remove GFP_ATOMIC allocation off schedule out path (Jens Axboe)
+- genirq: update irq_set_irqchip_state documentation (Josh Cartwright)
+- smp: Wake ksoftirqd on PREEMPT_RT instead do_softirq(). (Sebastian Andrzej Siewior)
+- samples/kfifo: Rename read_lock/write_lock (Sebastian Andrzej Siewior)
+- tcp: Remove superfluous BH-disable around listening_hash (Sebastian Andrzej Siewior)
+- net: Move lockdep where it belongs (Thomas Gleixner)
+- shmem: Use raw_spinlock_t for ->stat_lock (Sebastian Andrzej Siewior)
+- mm: workingset: replace IRQ-off check with a lockdep assert. (Sebastian Andrzej Siewior)
+- cgroup: use irqsave in cgroup_rstat_flush_locked() (Sebastian Andrzej Siewior)
+- genirq: Move prio assignment into the newly created thread (Thomas Gleixner)
+- kthread: Move prio/affinite change into the newly created thread (Sebastian Andrzej Siewior)
+- sched: Prevent balance_push() on remote runqueues (Thomas Gleixner)
+- sched: Switch wait_task_inactive to HRTIMER_MODE_REL_HARD (Sebastian Andrzej Siewior)
+- highmem: Don't disable preemption on RT in kmap_atomic() (Sebastian Andrzej Siewior)
+- mm, slub: convert kmem_cpu_slab protection to local_lock (Vlastimil Babka)
+- mm, slub: use migrate_disable() on PREEMPT_RT (Vlastimil Babka)
+- mm, slub: protect put_cpu_partial() with disabled irqs instead of cmpxchg (Vlastimil Babka)
+- mm, slub: make slab_lock() disable irqs with PREEMPT_RT (Vlastimil Babka)
+- mm, slub: optionally save/restore irqs in slab_[un]lock()/ (Vlastimil Babka)
+- mm: slub: Make object_map_lock a raw_spinlock_t (Sebastian Andrzej Siewior)
+- mm: slub: Move flush_cpu_slab() invocations __free_slab() invocations out of IRQ context (Sebastian Andrzej Siewior)
+- mm, slab: make flush_slab() possible to call with irqs enabled (Vlastimil Babka)
+- mm, slub: don't disable irqs in slub_cpu_dead() (Vlastimil Babka)
+- mm, slub: only disable irq with spin_lock in __unfreeze_partials() (Vlastimil Babka)
+- mm, slub: separate detaching of partial list in unfreeze_partials() from unfreezing (Vlastimil Babka)
+- mm, slub: detach whole partial list at once in unfreeze_partials() (Vlastimil Babka)
+- mm, slub: discard slabs in unfreeze_partials() without irqs disabled (Vlastimil Babka)
+- mm, slub: move irq control into unfreeze_partials() (Vlastimil Babka)
+- mm, slub: call deactivate_slab() without disabling irqs (Vlastimil Babka)
+- mm, slub: make locking in deactivate_slab() irq-safe (Vlastimil Babka)
+- mm, slub: move reset of c->page and freelist out of deactivate_slab() (Vlastimil Babka)
+- mm, slub: stop disabling irqs around get_partial() (Vlastimil Babka)
+- mm, slub: check new pages with restored irqs (Vlastimil Babka)
+- mm, slub: validate slab from partial list or page allocator before making it cpu slab (Vlastimil Babka)
+- mm, slub: restore irqs around calling new_slab() (Vlastimil Babka)
+- mm, slub: move disabling irqs closer to get_partial() in ___slab_alloc() (Vlastimil Babka)
+- mm, slub: do initial checks in ___slab_alloc() with irqs enabled (Vlastimil Babka)
+- mm, slub: move disabling/enabling irqs to ___slab_alloc() (Vlastimil Babka)
+- mm, slub: simplify kmem_cache_cpu and tid setup (Vlastimil Babka)
+- mm, slub: restructure new page checks in ___slab_alloc() (Vlastimil Babka)
+- mm, slub: return slab page from get_partial() and set c->page afterwards (Vlastimil Babka)
+- mm, slub: dissolve new_slab_objects() into ___slab_alloc() (Vlastimil Babka)
+- mm, slub: extract get_partial() from new_slab_objects() (Vlastimil Babka)
+- mm, slub: unify cmpxchg_double_slab() and __cmpxchg_double_slab() (Vlastimil Babka)
+- mm, slub: remove redundant unfreeze_partials() from put_cpu_partial() (Vlastimil Babka)
+- mm, slub: don't disable irq for debug_check_no_locks_freed() (Vlastimil Babka)
+- mm, slub: allocate private object map for validate_slab_cache() (Vlastimil Babka)
+- mm, slub: allocate private object map for debugfs listings (Vlastimil Babka)
+- mm, slub: don't call flush_all() from slab_debug_trace_open() (Vlastimil Babka)
+- printk: Enhance the condition check of msleep in pr_flush() (Chao Qin)
+- printk: add pr_flush() (John Ogness)
+- printk: add console handover (John Ogness)
+- printk: remove deferred printing (John Ogness)
+- printk: move console printing to kthreads (John Ogness)
+- printk: introduce kernel sync mode (John Ogness)
+- printk: use seqcount_latch for console_seq (John Ogness)
+- printk: call boot_delay_msec() in printk_delay() (John Ogness)
+- printk: relocate printk_delay() (John Ogness)
+- serial: 8250: implement write_atomic (John Ogness)
+- kdb: only use atomic consoles for output mirroring (John Ogness)
+- console: add write_atomic interface (John Ogness)
+- printk: rename printk cpulock API and always disable interrupts (John Ogness)
+- printk: syslog: close window between wait and read (John Ogness)
+- printk: convert @syslog_lock to mutex (John Ogness)
+- printk: remove NMI tracking (John Ogness)
+- printk: remove safe buffers (John Ogness)
+- printk: track/limit recursion (John Ogness)
+- lib/nmi_backtrace: explicitly serialize banner and regs (John Ogness)
+- printk/console: Check consistent sequence number when handling race in console_unlock() (Petr Mladek)
+- arm64: mm: Make arch_faults_on_old_pte() check for migratability (Valentin Schneider)
+- rcu/nocb: Protect NOCB state via local_lock() under PREEMPT_RT (Valentin Schneider)
+- sched: Introduce migratable() (Valentin Schneider)
+- eventfd: Make signal recursion protection a task bit (Thomas Gleixner)
+- notifier: Remove atomic_notifier_call_chain_robust() (Valentin Schneider)
+- cpu_pm: Make notifier chain use a raw_spinlock_t (Valentin Schneider)
 
 * Mon Sep 13 2021 Herton R. Krzesinski <herton@redhat.com> [5.14-2]
 - redhat: update branches/targets after 9 Beta fork (Herton R. Krzesinski)
