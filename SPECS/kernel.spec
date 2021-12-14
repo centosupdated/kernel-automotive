@@ -116,7 +116,7 @@ Summary: The Linux kernel
 %global zcpu `nproc --all`
 %endif
 
-%define buildid ””
+# define buildid .local
 
 
 %if 0%{?fedora}
@@ -129,7 +129,7 @@ Summary: The Linux kernel
 %define kversion 5.14
 
 %define rpmversion 5.14.0
-%define pkgrelease 30.1””.el9
+%define pkgrelease 30.1.el9
 
 # This is needed to do merge window version magic
 %define patchlevel 14
@@ -701,7 +701,7 @@ BuildRequires: lld
 # exact git commit you can run
 #
 # xzcat -qq ${TARBALL} | git get-tar-commit-id
-Source0: linux-5.14.0-30.1””.el9.tar.xz
+Source0: linux-5.14.0-30.1.el9.tar.xz
 
 Source1: Makefile.rhelver
 
@@ -1429,8 +1429,8 @@ ApplyOptionalPatch()
   fi
 }
 
-%setup -q -n kernel-5.14.0-30.1””.el9 -c
-mv linux-5.14.0-30.1””.el9 linux-%{KVERREL}
+%setup -q -n kernel-5.14.0-30.1.el9 -c
+mv linux-5.14.0-30.1.el9 linux-%{KVERREL}
 
 cd linux-%{KVERREL}
 cp -a %{SOURCE1} .
