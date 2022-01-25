@@ -12,14 +12,14 @@ RHEL_MINOR = 0
 #
 # Use this spot to avoid future merge conflicts.
 # Do not trim this comment.
-RHEL_RELEASE = 40
+RHEL_RELEASE = 43
 
 #
 # Automotive Release
 #
 # Use this spot to avoid future merge conflicts.
 # Do not trim this comment.
-AUTOMOTIVEBUILD:=.7
+AUTOMOTIVEBUILD:=.8
 
 #
 # Early y+1 numbering
@@ -51,4 +51,4 @@ ifneq ("$(ZSTREAM)", "yes")
   endif
 endif
 
-RTBUILD:=.40
+RTBUILD:=.43
