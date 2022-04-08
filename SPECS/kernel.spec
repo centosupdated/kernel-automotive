@@ -121,13 +121,13 @@ Summary: The Linux kernel
 %define kversion 5.14
 
 %define rpmversion 5.14.0
-%define pkgrelease 73.38.el9
+%define pkgrelease 74.39.el9
 
 # This is needed to do merge window version magic
 %define patchlevel 14
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 73.38%{?buildid}%{?dist}
+%define specrelease 74.39%{?buildid}%{?dist}
 
 %define pkg_release %{specrelease}
 
@@ -275,7 +275,7 @@ Summary: The Linux kernel
 %endif
 
 %if %{with_automotive}
-%global automotivebuild .38
+%global automotivebuild .39
 %define with_doc 0
 %define with_headers 0
 %define with_cross_headers 0
@@ -698,7 +698,7 @@ BuildRequires: lld
 # exact git commit you can run
 #
 # xzcat -qq ${TARBALL} | git get-tar-commit-id
-Source0: linux-5.14.0-73.38.el9.tar.xz
+Source0: linux-5.14.0-74.39.el9.tar.xz
 
 Source1: Makefile.rhelver
 
@@ -1408,8 +1408,8 @@ ApplyOptionalPatch()
   fi
 }
 
-%setup -q -n kernel-5.14.0-73.38.el9 -c
-mv linux-5.14.0-73.38.el9 linux-%{KVERREL}
+%setup -q -n kernel-5.14.0-74.39.el9 -c
+mv linux-5.14.0-74.39.el9 linux-%{KVERREL}
 
 cd linux-%{KVERREL}
 cp -a %{SOURCE1} .
@@ -3086,6 +3086,12 @@ fi
 #
 #
 %changelog
+* Fri Apr 08 2022 Scott Weaver <scweaver@redhat.com> [5.14.0-74.39.el9]
+- [rt] build kernel-automotive-5.14.0-74.39.el9 [2061574]
+- redhat: rpminspect: disable 'patches' check for known empty patch files (Patrick Talbert)
+- KVM: x86/mmu: Don't advance iterator after restart due to yielding (Nico Pache) [2055725]
+- ibmvnic: don't release napi in __ibmvnic_open() (Diego Domingos) [2055981]
+
 * Mon Apr 04 2022 Julio Faracco <jfaracco@redhat.com> [5.14.0-73.38.el9]
 - [rt] build kernel-automotive-5.14.0-73.38.el9 [2061574]
 - CI: Use 9.0-rt branch for rhel-9 realtime_check (Juri Lelli)
